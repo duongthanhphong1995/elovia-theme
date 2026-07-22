@@ -1,0 +1,74 @@
+{%- comment -%}
+  ELOVIA — "See the difference" before / after
+  Original code & copy.
+{%- endcomment -%}
+
+<section class="elovia-diff" id="elovia-diff-{{ section.id }}"
+  style="--ed-accent:{{ section.settings.accent }}; --ed-bg:{{ section.settings.bg }};">
+  <div class="ed-wrap">
+    <div class="ed-grid {% if section.settings.image_left %}ed-imgleft{% endif %}">
+      <div class="ed-text">
+        <h2 class="ed-title">{{ section.settings.heading }}</h2>
+        <div class="ed-block">
+          <b>{{ section.settings.before_label }}</b>
+          <p>{{ section.settings.before_text }}</p>
+        </div>
+        <div class="ed-block">
+          <b>{{ section.settings.after_label }}</b>
+          <p>{{ section.settings.after_text }}</p>
+        </div>
+      </div>
+      <div class="ed-media">
+        <div class="ed-half">
+          {%- if section.settings.before_image != blank -%}
+            <img src="{{ section.settings.before_image | image_url: width: 700 }}" alt="Before" loading="lazy">
+          {%- else -%}
+            <div class="ed-ph ed-ph-b"><span>BEFORE</span><small>Ordinary bra</small></div>
+          {%- endif -%}
+        </div>
+        <div class="ed-half">
+          {%- if section.settings.after_image != blank -%}
+            <img src="{{ section.settings.after_image | image_url: width: 700 }}" alt="After" loading="lazy">
+          {%- else -%}
+            <div class="ed-ph ed-ph-a"><span>AFTER</span><small>With Elovia</small></div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .elovia-diff *{ box-sizing:border-box; }
+  .elovia-diff{ background:var(--ed-bg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif; }
+  .ed-wrap{ max-width:1200px; margin:0 auto; padding:56px 18px; }
+  .ed-grid{ display:grid; grid-template-columns:1fr; gap:30px; align-items:center; }
+  @media(min-width:900px){ .ed-grid{ grid-template-columns:1fr 1.15fr; gap:50px; } .ed-imgleft .ed-media{ order:-1; } }
+  .ed-title{ font-size:clamp(30px,5vw,54px); font-weight:900; text-transform:uppercase; margin:0 0 20px; }
+  .ed-block b{ color:var(--ed-accent); display:block; font-size:15px; margin-bottom:4px; }
+  .ed-block p{ margin:0 0 18px; color:#444; font-size:15px; }
+  .ed-media{ border-radius:14px; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; }
+  .ed-half{ aspect-ratio:3/4; } .ed-half img{ width:100%; height:100%; object-fit:cover; }
+  .ed-ph{ width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:#fff; }
+  .ed-ph span{ font-weight:900; letter-spacing:.12em; } .ed-ph small{ font-size:12px; opacity:.9; }
+  .ed-ph-b{ background:linear-gradient(135deg,#8f7f6d,#b0a08c); } .ed-ph-a{ background:linear-gradient(135deg,#c98b6a,#e0ab88); }
+</style>
+
+{% schema %}
+{
+  "name": "Elovia Before / After",
+  "settings": [
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#a15a3c" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#f7f0e9" },
+    { "type": "checkbox", "id": "image_left", "label": "Image on left", "default": false },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See the difference" },
+    { "type": "text", "id": "before_label", "label": "Before label", "default": "Before" },
+    { "type": "textarea", "id": "before_text", "label": "Before text", "default": "Bulge and unflattering lines. Stiff wires that dig in and draw attention. Constant tugging and readjusting." },
+    { "type": "image_picker", "id": "before_image", "label": "Before image" },
+    { "type": "text", "id": "after_label", "label": "After label", "default": "After" },
+    { "type": "textarea", "id": "after_text", "label": "After text", "default": "Instantly smoothed and minimized — no poking wires, no bulk. A sleek silhouette with all-day comfort from Elovia." },
+    { "type": "image_picker", "id": "after_image", "label": "After image" }
+  ],
+  "presets": [ { "name": "Elovia Before / After" } ]
+}
+{% endschema %}

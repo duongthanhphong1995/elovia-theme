@@ -1,0 +1,76 @@
+{%- comment -%}
+  ELOVIA — Feature callouts (annotated product details)
+  Original code & copy.
+{%- endcomment -%}
+
+<section class="elovia-co" id="elovia-co-{{ section.id }}"
+  style="--ec-accent:{{ section.settings.accent }}; --ec-bg:{{ section.settings.bg }};">
+  <div class="ec-wrap">
+    <div class="ec-grid">
+      <div class="ec-media">
+        {%- if section.settings.image != blank -%}
+          <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+        {%- else -%}
+          <div class="ec-ph"><span>ELOVIA</span><small>Product detail photo</small></div>
+        {%- endif -%}
+      </div>
+      <div class="ec-text">
+        {%- if section.settings.eyebrow != blank -%}<div class="ec-eyebrow">{{ section.settings.eyebrow }}</div>{%- endif -%}
+        <h2 class="ec-title">{{ section.settings.heading }}</h2>
+        <div class="ec-list">
+          {%- for block in section.blocks -%}
+            <div class="ec-item" {{ block.shopify_attributes }}>
+              <div class="ec-num">{{ forloop.index }}</div>
+              <div><h4>{{ block.settings.title }}</h4><p>{{ block.settings.text }}</p></div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .elovia-co *{ box-sizing:border-box; }
+  .elovia-co{ background:var(--ec-bg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif; }
+  .ec-wrap{ max-width:1200px; margin:0 auto; padding:56px 18px; }
+  .ec-grid{ display:grid; grid-template-columns:1fr; gap:30px; align-items:center; }
+  @media(min-width:900px){ .ec-grid{ grid-template-columns:1.1fr 1fr; gap:44px; } }
+  .ec-media{ border-radius:14px; overflow:hidden; aspect-ratio:4/5; }
+  .ec-media img{ width:100%; height:100%; object-fit:cover; }
+  .ec-ph{ width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:#fff; background:linear-gradient(135deg,#5a5148,#847a6d); }
+  .ec-ph span{ font-weight:900; font-style:italic; letter-spacing:.2em; } .ec-ph small{ font-size:12px; opacity:.9; }
+  .ec-eyebrow{ text-transform:uppercase; letter-spacing:.16em; font-size:12px; font-weight:800; color:var(--ec-accent); margin-bottom:8px; }
+  .ec-title{ font-size:clamp(26px,4vw,40px); font-weight:900; text-transform:uppercase; margin:0 0 24px; }
+  .ec-list{ display:grid; gap:22px; }
+  .ec-item{ display:flex; gap:14px; align-items:flex-start; }
+  .ec-num{ width:34px; height:34px; border-radius:50%; background:var(--ec-accent); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+  .ec-item h4{ font-size:17px; margin:0 0 4px; } .ec-item p{ margin:0; color:#444; font-size:14px; }
+</style>
+
+{% schema %}
+{
+  "name": "Elovia Feature Callouts",
+  "settings": [
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#c97b5a" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#fdf9f5" },
+    { "type": "image_picker", "id": "image", "label": "Product photo" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Designed for comfort" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Every detail, dialed in" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Callout point", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Adjustable cushioned straps" },
+      { "type": "text", "id": "text", "label": "Text", "default": "Wide, padded straps you can adjust for a custom fit that never digs in." }
+    ]}
+  ],
+  "presets": [
+    { "name": "Elovia Feature Callouts", "blocks": [
+      { "type": "point", "settings": { "title": "Adjustable cushioned straps", "text": "Wide, padded straps you can adjust for a custom fit that never digs in." } },
+      { "type": "point", "settings": { "title": "Multi-row hook-and-eye", "text": "Several rows of hooks let you fine-tune the band as your body changes." } },
+      { "type": "point", "settings": { "title": "Hidden mesh support", "text": "Interior mesh slings lift and shape without a single wire." } },
+      { "type": "point", "settings": { "title": "Wide smoothing back", "text": "A tall back band erases bulge and stays put all day." } }
+    ]}
+  ]
+}
+{% endschema %}

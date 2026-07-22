@@ -1,0 +1,472 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title"
+        },
+        "price": {
+          "type": "price"
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector"
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "description": {
+          "type": "description"
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "share"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_position": "left",
+        "gallery_layout": "stacked",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "offer": {
+      "type": "elovia-offer-stack",
+      "blocks": {
+        "o0": {
+          "type": "tier",
+          "settings": {
+            "emoji": "👙",
+            "title": "Buy 1",
+            "price": "$39.99",
+            "compare": "$49.99",
+            "qty": 1
+          }
+        },
+        "o1": {
+          "type": "tier",
+          "settings": {
+            "emoji": "👙👙",
+            "title": "Buy 1, Get 1 Free!",
+            "save": "Save $59.99",
+            "price": "$39.99",
+            "compare": "$99.98",
+            "flag": "DEAL ENDS TONIGHT!",
+            "qty": 2,
+            "preselected": true
+          }
+        },
+        "o2": {
+          "type": "tier",
+          "settings": {
+            "emoji": "👙👙",
+            "title": "Buy 2, Get 2 Free!",
+            "save": "Save $129.97",
+            "price": "$69.99",
+            "compare": "$199.96",
+            "flag": "DEAL ENDS TONIGHT!",
+            "addon1": "📦 + Free Shipping Protection",
+            "qty": 4
+          }
+        },
+        "o3": {
+          "type": "tier",
+          "settings": {
+            "emoji": "👙👙👙",
+            "title": "Buy 3, Get 3 Free!",
+            "save": "Save $194.95",
+            "price": "$104.99",
+            "compare": "$299.94",
+            "flag": "DEAL ENDS TONIGHT!",
+            "addon1": "📦 + Free Shipping Protection",
+            "addon2": "🎁 + Free Lace Bralette gift",
+            "qty": 6
+          }
+        }
+      },
+      "block_order": [
+        "o0",
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "settings": {}
+    },
+    "obsessed": {
+      "type": "elovia-obsessed",
+      "blocks": {
+        "ob0": {
+          "type": "media",
+          "settings": {
+            "caption": "Customer video #1"
+          }
+        },
+        "ob1": {
+          "type": "media",
+          "settings": {
+            "caption": "Customer video #2"
+          }
+        },
+        "ob2": {
+          "type": "media",
+          "settings": {
+            "caption": "Customer video #3"
+          }
+        },
+        "ob3": {
+          "type": "media",
+          "settings": {
+            "caption": "Customer video #4"
+          }
+        },
+        "ob4": {
+          "type": "media",
+          "settings": {
+            "caption": "Customer video #5"
+          }
+        },
+        "ob5": {
+          "type": "media",
+          "settings": {
+            "caption": "Customer video #6"
+          }
+        },
+        "ob6": {
+          "type": "media",
+          "settings": {
+            "caption": "Customer video #7"
+          }
+        },
+        "ob7": {
+          "type": "media",
+          "settings": {
+            "caption": "Customer video #8"
+          }
+        },
+        "ob8": {
+          "type": "info",
+          "settings": {
+            "title": "Description",
+            "open": true,
+            "text": "<p>Finally, a bra that feels like FREEDOM! Imagine never having to adjust your bra again. No more digging, pinching, or discomfort – just cloud-like softness and invisible support that works as hard as you do. Whether you're conquering your workout, crushing it at work, or relaxing at home, this bra adapts to YOU.</p>"
+          }
+        },
+        "ob9": {
+          "type": "info",
+          "settings": {
+            "title": "Most common questions",
+            "text": "<p>How do I pick my size? Is it really wireless? How do I wash it? See our full FAQ below for detailed answers.</p>"
+          }
+        },
+        "ob10": {
+          "type": "info",
+          "settings": {
+            "title": "90-Day Comfort Guarantee",
+            "text": "<p>We're so confident this will become your FAVORITE bra that we're giving you a full 90 days to fall in love with it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ob0",
+        "ob1",
+        "ob2",
+        "ob3",
+        "ob4",
+        "ob5",
+        "ob6",
+        "ob7",
+        "ob8",
+        "ob9",
+        "ob10"
+      ],
+      "settings": {}
+    },
+    "results": {
+      "type": "elovia-results",
+      "blocks": {
+        "r0": {
+          "type": "card",
+          "settings": {
+            "badge": "ALL-DAY COMFORT",
+            "text": "After years of straps digging into my shoulders, this is the first bra I can wear all day and forget I have on.",
+            "name": "Sarah, 42",
+            "meta": "Verified Buyer 🇺🇸"
+          }
+        },
+        "r1": {
+          "type": "card",
+          "settings": {
+            "badge": "TRUE MINIMIZING",
+            "text": "I'm a fuller cup and finally found a minimizer with a smooth, natural shape. I can wear fitted tops again!",
+            "name": "Angela, 36",
+            "meta": "Verified Buyer 🇺🇸"
+          }
+        },
+        "r2": {
+          "type": "card",
+          "settings": {
+            "badge": "FULL COVERAGE",
+            "text": "No more spillage or constant adjusting. Perfect lift with zero discomfort all day long.",
+            "name": "Olivia, 38",
+            "meta": "Verified Buyer 🇺🇸"
+          }
+        }
+      },
+      "block_order": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "settings": {}
+    },
+    "difference": {
+      "type": "elovia-difference",
+      "settings": {}
+    },
+    "callouts": {
+      "type": "elovia-callouts",
+      "blocks": {
+        "c0": {
+          "type": "point",
+          "settings": {
+            "title": "Adjustable cushioned straps",
+            "text": "Wide, padded straps you can adjust for a custom fit that never digs in."
+          }
+        },
+        "c1": {
+          "type": "point",
+          "settings": {
+            "title": "Multi-row hook-and-eye",
+            "text": "Several rows of hooks let you fine-tune the band as your body changes."
+          }
+        },
+        "c2": {
+          "type": "point",
+          "settings": {
+            "title": "Hidden mesh support",
+            "text": "Interior mesh slings lift and shape without a single wire."
+          }
+        },
+        "c3": {
+          "type": "point",
+          "settings": {
+            "title": "Wide smoothing back",
+            "text": "A tall back band erases bulge and stays put all day."
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {}
+    },
+    "faqimg": {
+      "type": "elovia-faq-image",
+      "blocks": {
+        "f0": {
+          "type": "faq",
+          "settings": {
+            "q": "What makes the Elovia bra different?",
+            "open": true,
+            "a": "<p>It pairs a cooling knit with a soft, wire-free support frame and hidden mesh panels — full-coverage minimizing without the discomfort of a traditional underwire.</p>"
+          }
+        },
+        "f1": {
+          "type": "faq",
+          "settings": {
+            "q": "How do I choose the right size?",
+            "a": "<p>Measure your band and cup, then match to our size chart. If you're between sizes, size up.</p>"
+          }
+        },
+        "f2": {
+          "type": "faq",
+          "settings": {
+            "q": "Is it comfortable to wear all day?",
+            "a": "<p>Yes — the wire-free frame and cushioned straps are made for all-day wear, even on long days and flights.</p>"
+          }
+        },
+        "f3": {
+          "type": "faq",
+          "settings": {
+            "q": "How does the cooling fabric work?",
+            "a": "<p>The breathable knit wicks moisture away and lets air flow, so you stay dry and fresh.</p>"
+          }
+        },
+        "f4": {
+          "type": "faq",
+          "settings": {
+            "q": "How do I care for it?",
+            "a": "<p>Machine wash cold on gentle in a laundry bag, then lay flat to dry.</p>"
+          }
+        },
+        "f5": {
+          "type": "faq",
+          "settings": {
+            "q": "What is your return policy?",
+            "a": "<p>We want you to love your Elovia bra. If it isn't the perfect fit, you have 90 days to send it back for a full refund — and we'll cover the return label.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f0",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5"
+      ],
+      "settings": {}
+    },
+    "reviewwall": {
+      "type": "elovia-review-wall",
+      "blocks": {
+        "w0": {
+          "type": "review",
+          "settings": {
+            "name": "Sarah M.",
+            "text": "Finally a bra that keeps me cool! Feels invisible under work clothes and never needs adjusting."
+          }
+        },
+        "w1": {
+          "type": "review",
+          "settings": {
+            "name": "Maria R.",
+            "text": "The support frame distributes weight perfectly. Wore it 12+ hours with no discomfort — ordering more!"
+          }
+        },
+        "w2": {
+          "type": "review",
+          "settings": {
+            "name": "Brittany L.",
+            "text": "I can't believe a wire-free bra can feel this supportive. Makes my bust look smaller without feeling squished."
+          }
+        },
+        "w3": {
+          "type": "review",
+          "settings": {
+            "name": "Kayla W.",
+            "text": "Outstanding quality. After several washes it still looks and feels brand new. So worth it."
+          }
+        },
+        "w4": {
+          "type": "review",
+          "settings": {
+            "name": "Jennifer T.",
+            "text": "I was skeptical about no-poke but wow — I forget I'm wearing it. Best bra purchase I've made."
+          }
+        },
+        "w5": {
+          "type": "review",
+          "settings": {
+            "name": "Taylor A.",
+            "text": "A minimizer that actually works. My clothes fit better and I feel so much more confident."
+          }
+        },
+        "w6": {
+          "type": "review",
+          "settings": {
+            "name": "Michelle J.",
+            "text": "The hidden support gives me the lift I need with zero poking. Wearing it every single day."
+          }
+        },
+        "w7": {
+          "type": "review",
+          "settings": {
+            "name": "Rachel K.",
+            "text": "Zero visible lines under clothes and it stays cool all day. Five stars all the way."
+          }
+        }
+      },
+      "block_order": [
+        "w0",
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "w6",
+        "w7"
+      ],
+      "settings": {}
+    },
+    "disclosures": {
+      "type": "disclosures",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main",
+    "offer",
+    "obsessed",
+    "results",
+    "difference",
+    "callouts",
+    "faqimg",
+    "reviewwall",
+    "disclosures",
+    "related-products"
+  ]
+}

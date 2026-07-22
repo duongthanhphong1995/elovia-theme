@@ -1,0 +1,125 @@
+{%- comment -%}
+  ELOVIA — FAQ with image
+  Original code & copy.
+{%- endcomment -%}
+
+<section class="elovia-faq" id="elovia-faq-{{ section.id }}"
+  style="--ef-accent:{{ section.settings.accent }}; --ef-bg:{{ section.settings.bg }};">
+  <div class="ef-wrap">
+    <div class="ef-grid">
+      <div class="ef-media">
+        <div class="ef-panel">
+          <div class="ef-annot">
+            <div class="ef-main">
+              {%- if section.settings.image != blank -%}
+                <img src="{{ section.settings.image | image_url: width: 700 }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+              {%- else -%}
+                <div class="ef-ph"><span>ELOVIA</span><small>Main photo (back view)</small></div>
+              {%- endif -%}
+            </div>
+            <div class="ef-side">
+              <div class="ef-detail">
+                <span class="ef-label">{{ section.settings.detail1_label }}</span>
+                <div class="ef-thumb">
+                  {%- if section.settings.detail1_image != blank -%}
+                    <img src="{{ section.settings.detail1_image | image_url: width: 400 }}" alt="{{ section.settings.detail1_label | escape }}" loading="lazy">
+                  {%- else -%}<div class="ef-ph ef-ph-sm"><small>Close-up</small></div>{%- endif -%}
+                </div>
+              </div>
+              <div class="ef-detail">
+                <span class="ef-label">{{ section.settings.detail2_label }}</span>
+                <div class="ef-thumb">
+                  {%- if section.settings.detail2_image != blank -%}
+                    <img src="{{ section.settings.detail2_image | image_url: width: 400 }}" alt="{{ section.settings.detail2_label | escape }}" loading="lazy">
+                  {%- else -%}<div class="ef-ph ef-ph-sm"><small>Close-up</small></div>{%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ef-text">
+        {%- if section.settings.eyebrow != blank -%}<div class="ef-eyebrow">{{ section.settings.eyebrow }}</div>{%- endif -%}
+        <h2 class="ef-title">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subtext != blank -%}<p class="ef-sub">{{ section.settings.subtext }}</p>{%- endif -%}
+        <div class="ef-list">
+          {%- for block in section.blocks -%}
+            <details {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.q }}<span class="ef-plus"></span></summary>
+              <div class="ef-a">{{ block.settings.a }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .elovia-faq *{ box-sizing:border-box; }
+  .elovia-faq{ background:var(--ef-bg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif; }
+  .ef-wrap{ max-width:1200px; margin:0 auto; padding:56px 18px; }
+  .ef-grid{ display:grid; grid-template-columns:1fr; gap:30px; }
+  @media(min-width:900px){ .ef-grid{ grid-template-columns:1fr 1.1fr; gap:48px; align-items:start; } }
+  .ef-panel{ background:#f2ebe2; border-radius:18px; padding:16px; }
+  .ef-annot{ display:grid; grid-template-columns:1.25fr 1fr; gap:14px; align-items:stretch; }
+  .ef-main{ border-radius:12px; overflow:hidden; aspect-ratio:3/4; }
+  .ef-main img{ width:100%; height:100%; object-fit:cover; }
+  .ef-side{ display:grid; gap:14px; }
+  .ef-detail{ display:flex; flex-direction:column; }
+  .ef-label{ font-family:Georgia,"Times New Roman",serif; font-style:italic; text-align:center; font-weight:700; font-size:18px; color:#6b5344; margin-bottom:6px; }
+  .ef-thumb{ border-radius:12px; overflow:hidden; aspect-ratio:1/1; border:1px solid #e2d6c6; background:#fff; }
+  .ef-thumb img{ width:100%; height:100%; object-fit:cover; }
+  .ef-ph{ width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:#fff; background:linear-gradient(135deg,#7d8a7b,#a6b0a2); }
+  .ef-ph span{ font-weight:900; font-style:italic; letter-spacing:.2em; } .ef-ph small{ font-size:12px; opacity:.9; }
+  .ef-ph-sm{ background:linear-gradient(135deg,#b9a894,#9c8a76); }
+  .ef-eyebrow{ text-transform:uppercase; letter-spacing:.16em; font-size:12px; font-weight:800; color:var(--ef-accent); margin-bottom:8px; }
+  .ef-title{ font-size:clamp(28px,4.5vw,46px); font-weight:900; text-transform:uppercase; margin:0 0 10px; }
+  .ef-sub{ color:#6b6b6b; font-size:15px; margin:0 0 18px; }
+  .ef-list details{ border-bottom:1px solid #e0d6c8; }
+  .ef-list summary{ list-style:none; cursor:pointer; padding:18px 4px; font-weight:800; font-size:15.5px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .ef-list summary::-webkit-details-marker{ display:none; }
+  .ef-plus{ width:16px; height:16px; position:relative; flex:0 0 auto; }
+  .ef-plus::before,.ef-plus::after{ content:""; position:absolute; background:#1a1a1a; transition:.2s; }
+  .ef-plus::before{ top:7px; left:0; width:16px; height:2px; } .ef-plus::after{ top:0; left:7px; width:2px; height:16px; }
+  .ef-list details[open] .ef-plus::after{ transform:rotate(90deg); opacity:0; }
+  .ef-a{ padding:0 4px 18px; font-size:14.5px; color:#444; }
+  .ef-a p{ margin:0 0 10px; }
+</style>
+
+{% schema %}
+{
+  "name": "Elovia FAQ (with image)",
+  "settings": [
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#a15a3c" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#fdf9f5" },
+    { "type": "header", "content": "Annotated image (left panel)" },
+    { "type": "image_picker", "id": "image", "label": "Main image (back view)" },
+    { "type": "image_picker", "id": "detail1_image", "label": "Detail 1 close-up" },
+    { "type": "text", "id": "detail1_label", "label": "Detail 1 label", "default": "Adjustable straps" },
+    { "type": "image_picker", "id": "detail2_image", "label": "Detail 2 close-up" },
+    { "type": "text", "id": "detail2_label", "label": "Detail 2 label", "default": "Hook-and-eye" },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Got questions? We've got answers" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions" },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Everything you need to know to find your perfect fit." }
+  ],
+  "blocks": [
+    { "type": "faq", "name": "FAQ item", "settings": [
+      { "type": "text", "id": "q", "label": "Question", "default": "What makes the Elovia bra different?" },
+      { "type": "richtext", "id": "a", "label": "Answer", "default": "<p>It pairs a cooling knit with a soft, wire-free support frame and hidden mesh panels — full-coverage minimizing without the discomfort of a traditional underwire.</p>" },
+      { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+    ]}
+  ],
+  "presets": [
+    { "name": "Elovia FAQ (with image)", "blocks": [
+      { "type": "faq", "settings": { "q": "What makes the Elovia bra different?", "open": true, "a": "<p>It pairs a cooling knit with a soft, wire-free support frame and hidden mesh panels — giving full-coverage minimizing without the discomfort of a traditional underwire.</p>" } },
+      { "type": "faq", "settings": { "q": "How do I choose the right size?", "a": "<p>Measure your band (under the bust) and cup (fullest part), then match to our size chart. If you're between sizes, size up.</p>" } },
+      { "type": "faq", "settings": { "q": "Is it comfortable to wear all day?", "a": "<p>Yes — the wire-free frame and cushioned straps are made for all-day wear, even on long days and flights.</p>" } },
+      { "type": "faq", "settings": { "q": "How does the cooling fabric work?", "a": "<p>The breathable knit wicks moisture away and lets air flow, so you stay dry and fresh.</p>" } },
+      { "type": "faq", "settings": { "q": "How do I care for it?", "a": "<p>Machine wash cold on gentle in a laundry bag, then lay flat to dry.</p>" } },
+      { "type": "faq", "settings": { "q": "What is your return policy?", "a": "<p>We want you to love your Elovia bra. If it isn't the perfect fit, you have 90 days to send it back for a full refund — and we'll cover the return label. Just reach out to our support team.</p>" } }
+    ]}
+  ]
+}
+{% endschema %}

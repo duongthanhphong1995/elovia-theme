@@ -1,0 +1,73 @@
+{%- comment -%}
+  ELOVIA — Footer
+  Original code & copy. Add "menu" blocks that point at your Shopify nav menus.
+{%- endcomment -%}
+
+<footer class="elovia-ft" id="elovia-ft-{{ section.id }}"
+  style="--eft-bg:{{ section.settings.bg }}; --eft-ink:{{ section.settings.text_color }};">
+  <div class="eft-wrap">
+    <div class="eft-grid">
+      <div class="eft-brand">
+        {%- if section.settings.logo != blank -%}
+          <img src="{{ section.settings.logo | image_url: width: 300 }}" alt="{{ shop.name }}" width="150" height="38">
+        {%- else -%}
+          <div class="eft-logo">{{ section.settings.brand_text }}</div>
+        {%- endif -%}
+        <p class="eft-tag">{{ section.settings.tagline }}</p>
+      </div>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'menu' -%}
+          <div class="eft-col" {{ block.shopify_attributes }}>
+            <h4>{{ block.settings.title }}</h4>
+            {%- if block.settings.menu != blank -%}
+              {%- for link in block.settings.menu.links -%}
+                <a href="{{ link.url }}">{{ link.title }}</a>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="eft-note">{{ section.settings.copyright }}</div>
+  </div>
+</footer>
+
+<style>
+  .elovia-ft *{ box-sizing:border-box; }
+  .elovia-ft{ background:var(--eft-bg); color:var(--eft-ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif; }
+  .eft-wrap{ max-width:1200px; margin:0 auto; padding:50px 18px 30px; }
+  .eft-grid{ display:grid; grid-template-columns:1fr; gap:30px; }
+  @media(min-width:700px){ .eft-grid{ grid-template-columns:1.4fr 1fr 1fr; } }
+  .eft-logo{ font-size:26px; font-weight:900; font-style:italic; letter-spacing:.04em; margin-bottom:12px; }
+  .eft-tag{ font-size:14px; max-width:320px; opacity:.85; margin:0; }
+  .eft-col h4{ font-size:14px; margin:0 0 14px; }
+  .eft-col a{ display:block; font-size:14px; margin-bottom:10px; opacity:.85; text-decoration:none; color:inherit; }
+  .eft-col a:hover{ opacity:1; }
+  .eft-note{ text-align:center; font-size:12px; opacity:.7; margin-top:30px; padding-top:20px; border-top:1px solid rgba(0,0,0,.12); }
+</style>
+
+{% schema %}
+{
+  "name": "Elovia Footer",
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Background", "default": "#efe4d8" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#7a5c48" },
+    { "type": "image_picker", "id": "logo", "label": "Logo (optional)" },
+    { "type": "text", "id": "brand_text", "label": "Brand text", "default": "Elovia" },
+    { "type": "textarea", "id": "tagline", "label": "Tagline", "default": "Cooling, full-coverage comfort designed for real bodies. Free US shipping over $50 and a 90-day fit guarantee on every order." },
+    { "type": "text", "id": "copyright", "label": "Copyright line", "default": "© 2025 Elovia. All rights reserved." }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "Menu column", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Main Menu" },
+      { "type": "link_list", "id": "menu", "label": "Menu" }
+    ]}
+  ],
+  "presets": [
+    { "name": "Elovia Footer", "blocks": [
+      { "type": "menu", "settings": { "title": "Main Menu" } },
+      { "type": "menu", "settings": { "title": "Support" } }
+    ]}
+  ]
+}
+{% endschema %}

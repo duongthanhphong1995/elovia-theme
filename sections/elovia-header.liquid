@@ -1,0 +1,96 @@
+{%- comment -%}
+  ELOVIA — Header (trust bar + navigation)
+  Original code & copy for the Elovia brand.
+  Install: /sections → add "Elovia Header" to header group (or top of template).
+  Menu links use your Shopify navigation menus (Online Store → Navigation).
+{%- endcomment -%}
+
+<div class="elovia-hd" id="elovia-hd-{{ section.id }}"
+  style="--eh-bar:{{ section.settings.bar_bg }}; --eh-nav:{{ section.settings.nav_bg }}; --eh-ink:{{ section.settings.text_color }}; --eh-accent:{{ section.settings.accent }};">
+
+  {%- if section.settings.show_trustbar -%}
+    <div class="ehd-trust">
+      <div class="ehd-trust-inner">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'trust' -%}
+            <span {{ block.shopify_attributes }}>{{ block.settings.icon }} {{ block.settings.text }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="ehd-nav">
+    <nav class="ehd-links ehd-left">
+      {%- if section.settings.menu != blank -%}
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="/">Home</a><a href="/collections/all">Shop</a><a href="#">Track Order</a><a href="/pages/contact">Contact</a>
+      {%- endif -%}
+    </nav>
+
+    <a href="/" class="ehd-logo">
+      {%- if section.settings.logo != blank -%}
+        <img src="{{ section.settings.logo | image_url: width: 320 }}" alt="{{ shop.name }}" width="160" height="40">
+      {%- else -%}
+        {{ section.settings.brand_text }}
+      {%- endif -%}
+    </a>
+
+    <div class="ehd-ico">
+      <a href="/search" aria-label="Search">🔍</a>
+      <a href="/account" aria-label="Account">👤</a>
+      <a href="/cart" aria-label="Cart" class="ehd-cart">🛒<span class="ehd-count">{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .elovia-hd *{ box-sizing:border-box; }
+  .ehd-trust{ background:var(--eh-bar); border-bottom:1px solid rgba(0,0,0,.06); }
+  .ehd-trust-inner{ max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; gap:10px; padding:11px 18px; font-size:13.5px; font-weight:600; overflow-x:auto; color:var(--eh-ink); }
+  .ehd-trust-inner span{ white-space:nowrap; }
+  .ehd-nav{ background:var(--eh-nav); position:sticky; top:0; z-index:50; }
+  .ehd-nav{ display:flex; align-items:center; gap:20px; max-width:1200px; margin:0 auto; padding:16px 18px; }
+  .ehd-links{ display:flex; gap:22px; font-size:15px; font-weight:600; color:var(--eh-ink); }
+  .ehd-logo{ margin:0 auto; font-size:24px; font-weight:900; letter-spacing:.04em; font-style:italic; color:var(--eh-ink); }
+  .ehd-logo img{ display:block; }
+  .ehd-ico{ display:flex; gap:16px; font-size:19px; color:var(--eh-ink); position:relative; }
+  .ehd-cart{ position:relative; }
+  .ehd-count{ position:absolute; top:-8px; right:-10px; background:var(--eh-accent); color:#fff; font-size:10px; font-weight:800; min-width:16px; height:16px; border-radius:9px; display:flex; align-items:center; justify-content:center; padding:0 3px; }
+  @media(max-width:760px){ .ehd-left{ display:none; } .ehd-logo{ margin:0 auto 0 0; } }
+</style>
+
+{% schema %}
+{
+  "name": "Elovia Header",
+  "settings": [
+    { "type": "checkbox", "id": "show_trustbar", "label": "Show trust bar", "default": true },
+    { "type": "color", "id": "bar_bg", "label": "Trust bar background", "default": "#f7f0e9" },
+    { "type": "color", "id": "nav_bg", "label": "Nav background", "default": "#efe4d8" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#7a5c48" },
+    { "type": "color", "id": "accent", "label": "Cart badge color", "default": "#c97b5a" },
+    { "type": "header", "content": "Logo" },
+    { "type": "image_picker", "id": "logo", "label": "Logo image (optional)" },
+    { "type": "text", "id": "brand_text", "label": "Brand text (if no logo)", "default": "Elovia" },
+    { "type": "header", "content": "Menu" },
+    { "type": "link_list", "id": "menu", "label": "Navigation menu" }
+  ],
+  "blocks": [
+    { "type": "trust", "name": "Trust item", "settings": [
+      { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "📦" },
+      { "type": "text", "id": "text", "label": "Text", "default": "Fast US Shipping" }
+    ]}
+  ],
+  "presets": [
+    { "name": "Elovia Header", "blocks": [
+      { "type": "trust", "settings": { "icon": "☀️", "text": "Summer Launch Sale" } },
+      { "type": "trust", "settings": { "icon": "📦", "text": "Fast US Shipping" } },
+      { "type": "trust", "settings": { "icon": "🛡️", "text": "90-Day Comfort Guarantee" } },
+      { "type": "trust", "settings": { "icon": "✅", "text": "Premium Quality" } }
+    ]}
+  ]
+}
+{% endschema %}

@@ -1,0 +1,155 @@
+{%- comment -%}
+  ELOVIA — Offer Stack (countdown + bundle tiers + add-ons + payment icons)
+  Original code & copy. Place directly under the product buy box, or use as a
+  standalone promo block. The buy button submits the real Shopify product form
+  when a product is present; otherwise it is a demo button.
+{%- endcomment -%}
+
+{%- liquid
+  assign p = product
+  assign cv = p.selected_or_first_available_variant
+-%}
+
+<section class="elovia-offer" id="elovia-offer-{{ section.id }}"
+  style="--eo-accent:{{ section.settings.accent }}; --eo-cream:{{ section.settings.cream }};">
+  <div class="eo-wrap">
+
+    {%- if section.settings.show_limited -%}
+      <div class="eo-divider">{{ section.settings.limited_text }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.show_countdown -%}
+      <div class="eo-countdown" data-minutes="{{ section.settings.countdown_minutes }}">
+        {{ section.settings.countdown_prefix }} <b data-eo-timer>--:--:--</b> {{ section.settings.countdown_suffix }}
+      </div>
+    {%- endif -%}
+
+    <form {% if p != blank %}action="/cart/add" method="post"{% endif %} class="eo-form">
+      {%- if cv -%}<input type="hidden" name="id" value="{{ cv.id }}">{%- endif -%}
+      <input type="hidden" name="quantity" value="1" data-eo-qty>
+
+      <div class="eo-tiers">
+        {%- for block in section.blocks -%}
+          <label class="eo-tier {% if block.settings.preselected %}on{% endif %}" {{ block.shopify_attributes }}>
+            <input type="radio" name="eo-tier" value="{{ block.settings.qty }}" {% if block.settings.preselected %}checked{% endif %} hidden>
+            {%- if block.settings.flag != blank -%}<span class="eo-flag">{{ block.settings.flag }}</span>{%- endif -%}
+            <div class="eo-tier-main">
+              <span class="eo-tier-pic">{{ block.settings.emoji }}</span>
+              <span class="eo-tier-title">{{ block.settings.title }}
+                {%- if block.settings.save != blank -%}<span class="eo-save">{{ block.settings.save }}</span>{%- endif -%}
+              </span>
+              <span class="eo-tier-price">
+                <b>{{ block.settings.price }}</b>
+                {%- if block.settings.compare != blank -%}<s>{{ block.settings.compare }}</s>{%- endif -%}
+              </span>
+            </div>
+            {%- if block.settings.addon1 != blank -%}<div class="eo-addon">{{ block.settings.addon1 }} <s class="eo-free">FREE</s></div>{%- endif -%}
+            {%- if block.settings.addon2 != blank -%}<div class="eo-addon">{{ block.settings.addon2 }} <s class="eo-free">FREE</s></div>{%- endif -%}
+          </label>
+        {%- endfor -%}
+      </div>
+
+      <button type="{% if p != blank %}submit{% else %}button{% endif %}" class="eo-atc">{{ section.settings.atc_text }}</button>
+    </form>
+
+    <div class="eo-subtrust">
+      {%- assign st = section.settings.subtrust | split: '|' -%}
+      {%- for s in st -%}<span>{{ s | strip }}</span>{%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_pay -%}
+      {% render 'elovia-payment-icons' %}
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .elovia-offer *{ box-sizing:border-box; }
+  .elovia-offer{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif; }
+  .eo-wrap{ max-width:620px; margin:0 auto; padding:16px; }
+  .eo-divider{ display:flex; align-items:center; gap:14px; margin:8px 0 12px; color:#8a7a6a; font-weight:800; font-size:13px; letter-spacing:.12em; text-align:center; justify-content:center; }
+  .eo-divider::before,.eo-divider::after{ content:""; height:1px; background:#d8cdbf; flex:1; }
+  .eo-countdown{ background:var(--eo-cream); border-radius:10px; text-align:center; padding:11px; font-weight:800; font-size:15px; margin-bottom:14px; }
+  .eo-countdown b{ color:var(--eo-accent); }
+  .eo-tiers{ display:grid; gap:12px; }
+  .eo-tier{ position:relative; border:1.5px solid #e0d6c8; border-radius:12px; padding:16px 18px; cursor:pointer; background:#fff; display:block; }
+  .eo-tier.on{ border-color:#111; border-width:2px; }
+  .eo-flag{ position:absolute; top:-11px; right:14px; background:var(--eo-cream); color:#111; font-size:10.5px; font-weight:900; padding:3px 9px; border-radius:5px; letter-spacing:.03em; }
+  .eo-tier-main{ display:flex; align-items:center; gap:12px; }
+  .eo-tier-pic{ font-size:24px; }
+  .eo-tier-title{ font-weight:900; font-size:18px; }
+  .eo-save{ background:var(--eo-cream); color:#5c4a3a; font-weight:700; font-size:12px; padding:3px 9px; border-radius:6px; margin-left:6px; }
+  .eo-tier-price{ margin-left:auto; text-align:right; }
+  .eo-tier-price b{ display:block; font-size:19px; font-weight:900; }
+  .eo-tier-price s{ color:#aa9c8c; font-size:14px; }
+  .eo-addon{ display:flex; align-items:center; gap:8px; margin-top:12px; padding-top:12px; border-top:1px dashed #e0d6c8; font-weight:700; font-size:14px; }
+  .eo-addon .eo-free{ margin-left:auto; color:#166534; font-weight:800; text-decoration:none; }
+  .eo-atc{ width:100%; border:0; border-radius:11px; background:#111; color:#fff; font-size:17px; font-weight:900; padding:19px; cursor:pointer; margin-top:16px; box-shadow:0 0 0 3px rgba(201,123,90,.35); letter-spacing:.02em; }
+  .eo-atc:hover{ background:#000; }
+  .eo-subtrust{ display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin:14px 0; font-size:13px; color:#5c4a3a; font-weight:600; }
+  .eo-pay{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .eo-pay span{ background:#fff; border:1px solid #ececec; border-radius:6px; padding:5px 9px; font-size:11px; font-weight:800; color:#444; }
+</style>
+
+<script>
+(function(){
+  var root=document.getElementById('elovia-offer-{{ section.id }}');
+  if(!root) return;
+  var qty=root.querySelector('[data-eo-qty]');
+  root.querySelectorAll('.eo-tier').forEach(function(t){
+    t.addEventListener('click',function(){
+      root.querySelectorAll('.eo-tier').forEach(x=>x.classList.remove('on')); t.classList.add('on');
+      var r=t.querySelector('input[name="eo-tier"]'); if(r){ r.checked=true; if(qty) qty.value=r.value; }
+    });
+  });
+  var cd=root.querySelector('.eo-countdown'); var el=root.querySelector('[data-eo-timer]');
+  if(cd&&el){
+    var mins=parseInt(cd.dataset.minutes,10)||172; var t=mins*60;
+    function tick(){ if(t<0)t=mins*60; var h=String(Math.floor(t/3600)).padStart(2,'0'),m=String(Math.floor(t%3600/60)).padStart(2,'0'),s=String(t%60).padStart(2,'0'); el.textContent=h+':'+m+':'+s; t--; }
+    tick(); setInterval(tick,1000);
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Elovia Offer Stack",
+  "settings": [
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#c97b5a" },
+    { "type": "color", "id": "cream", "label": "Cream", "default": "#f7f0e9" },
+    { "type": "checkbox", "id": "show_limited", "label": "Show 'LIMITED STOCK' divider", "default": true },
+    { "type": "text", "id": "limited_text", "label": "Divider text", "default": "LIMITED STOCK" },
+    { "type": "header", "content": "Countdown" },
+    { "type": "checkbox", "id": "show_countdown", "label": "Show countdown", "default": true },
+    { "type": "text", "id": "countdown_prefix", "label": "Prefix", "default": "Hurry! Launch deal ends in" },
+    { "type": "text", "id": "countdown_suffix", "label": "Suffix", "default": "☀️" },
+    { "type": "range", "id": "countdown_minutes", "label": "Countdown minutes", "min": 10, "max": 720, "step": 5, "default": 172, "unit": "min" },
+    { "type": "header", "content": "Button & trust" },
+    { "type": "text", "id": "atc_text", "label": "Button text", "default": "ADD TO CART" },
+    { "type": "textarea", "id": "subtrust", "label": "Trust row (separate with | )", "default": "📅 90-Day Comfort Guarantee | 🚚 Fast Shipping | 🛡️ Secure Checkout" },
+    { "type": "checkbox", "id": "show_pay", "label": "Show payment badges", "default": true }
+  ],
+  "blocks": [
+    { "type": "tier", "name": "Bundle tier", "settings": [
+      { "type": "text", "id": "emoji", "label": "Emoji", "default": "👙" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Buy 1" },
+      { "type": "text", "id": "save", "label": "Save pill", "default": "" },
+      { "type": "text", "id": "price", "label": "Price", "default": "$39.99" },
+      { "type": "text", "id": "compare", "label": "Compare price", "default": "$49.99" },
+      { "type": "text", "id": "flag", "label": "Corner flag", "default": "" },
+      { "type": "text", "id": "addon1", "label": "Add-on line 1", "default": "" },
+      { "type": "text", "id": "addon2", "label": "Add-on line 2", "default": "" },
+      { "type": "number", "id": "qty", "label": "Quantity to cart", "default": 1 },
+      { "type": "checkbox", "id": "preselected", "label": "Pre-selected", "default": false }
+    ]}
+  ],
+  "presets": [
+    { "name": "Elovia Offer Stack", "blocks": [
+      { "type": "tier", "settings": { "emoji": "👙", "title": "Buy 1", "price": "$39.99", "compare": "$49.99", "qty": 1 } },
+      { "type": "tier", "settings": { "emoji": "👙👙", "title": "Buy 1, Get 1 Free!", "save": "Save $59.99", "price": "$39.99", "compare": "$99.98", "flag": "DEAL ENDS TONIGHT!", "qty": 2, "preselected": true } },
+      { "type": "tier", "settings": { "emoji": "👙👙", "title": "Buy 2, Get 2 Free!", "save": "Save $129.97", "price": "$69.99", "compare": "$199.96", "flag": "DEAL ENDS TONIGHT!", "addon1": "📦 + Free Shipping Protection", "qty": 4 } },
+      { "type": "tier", "settings": { "emoji": "👙👙👙", "title": "Buy 3, Get 3 Free!", "save": "Save $194.95", "price": "$104.99", "compare": "$299.94", "flag": "DEAL ENDS TONIGHT!", "addon1": "📦 + Free Shipping Protection", "addon2": "🎁 + Free Lace Bralette gift", "qty": 6 } }
+    ]}
+  ]
+}
+{% endschema %}

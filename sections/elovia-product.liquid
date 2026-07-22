@@ -1,0 +1,849 @@
+{%- comment -%}
+  ============================================================
+  ELOVIA — High-Converting Product Landing Section
+  ------------------------------------------------------------
+  100% original code & copy for the Elovia brand.
+  Drop this file into your theme's /sections folder, then add
+  the "Elovia Product Page" section to a product template.
+
+  Works with any real Shopify product (uses the native product
+  object for variants, price, images & cart). All marketing
+  content is editable in Theme Customizer via the schema below.
+  ============================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign p = product
+  assign current_variant = p.selected_or_first_available_variant
+  assign has_media = false
+  if p.media.size > 0
+    assign has_media = true
+  endif
+-%}
+
+<section
+  class="elovia"
+  id="elovia-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  style="--elovia-accent: {{ section.settings.accent_color }}; --elovia-accent-dark: {{ section.settings.accent_dark }}; --elovia-bg: {{ section.settings.bg_color }};"
+>
+  {%- comment -%} ---------- 1. TRUST / ANNOUNCEMENT BAR ---------- {%- endcomment -%}
+  {%- if section.settings.show_announcement -%}
+    <div class="elovia-announce">
+      <span>{{ section.settings.announcement_text }}</span>
+    </div>
+  {%- endif -%}
+
+  <div class="elovia-wrap">
+    {%- comment -%} ---------- 2. HERO: GALLERY + BUY BOX ---------- {%- endcomment -%}
+    <div class="elovia-hero">
+      {%- comment -%} ----- Gallery ----- {%- endcomment -%}
+      <div class="elovia-gallery">
+        <div class="elovia-gallery-main">
+          {%- if has_media -%}
+            {%- for media in p.media limit: 8 -%}
+              <button
+                type="button"
+                class="elovia-slide {% if forloop.first %}is-active{% endif %}"
+                data-slide="{{ forloop.index0 }}"
+                aria-label="Product image {{ forloop.index }}"
+              >
+                <img
+                  src="{{ media | image_url: width: 900 }}"
+                  srcset="{{ media | image_url: width: 500 }} 500w, {{ media | image_url: width: 900 }} 900w, {{ media | image_url: width: 1400 }} 1400w"
+                  sizes="(min-width: 900px) 46vw, 100vw"
+                  alt="{{ media.alt | escape }}"
+                  loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                  width="900" height="1100"
+                >
+              </button>
+            {%- endfor -%}
+          {%- else -%}
+            {%- comment -%} Placeholder gallery when no product images yet {%- endcomment -%}
+            {%- for i in (1..4) -%}
+              <button type="button" class="elovia-slide elovia-ph {% if forloop.first %}is-active{% endif %}" data-slide="{{ forloop.index0 }}">
+                <div class="elovia-ph-inner">
+                  <span>ELOVIA</span>
+                  <small>Add product image {{ forloop.index }}</small>
+                </div>
+              </button>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+
+        <div class="elovia-thumbs">
+          {%- if has_media -%}
+            {%- for media in p.media limit: 8 -%}
+              <button type="button" class="elovia-thumb {% if forloop.first %}is-active{% endif %}" data-thumb="{{ forloop.index0 }}" aria-label="Show image {{ forloop.index }}">
+                <img src="{{ media | image_url: width: 160 }}" alt="{{ media.alt | escape }}" loading="lazy" width="80" height="98">
+              </button>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..4) -%}
+              <button type="button" class="elovia-thumb elovia-ph {% if forloop.first %}is-active{% endif %}" data-thumb="{{ forloop.index0 }}"><span>{{ forloop.index }}</span></button>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} ----- Buy box ----- {%- endcomment -%}
+      <div class="elovia-buybox">
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="elovia-eyebrow">{{ section.settings.eyebrow }}</div>
+        {%- endif -%}
+
+        <h1 class="elovia-title">{{ p.title | default: section.settings.demo_title }}</h1>
+
+        {%- comment -%} ----- Rating row ----- {%- endcomment -%}
+        <div class="elovia-rating">
+          <span class="elovia-stars" aria-hidden="true">★★★★★</span>
+          <a href="#elovia-reviews" class="elovia-rating-count">
+            {{ section.settings.review_rating }} · {{ section.settings.review_count }} reviews
+          </a>
+          {%- if section.settings.sold_badge != blank -%}
+            <span class="elovia-sold">🔥 {{ section.settings.sold_badge }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} ----- Price ----- {%- endcomment -%}
+        <div class="elovia-price">
+          {%- if current_variant -%}
+            <span class="elovia-price-now">{{ current_variant.price | money }}</span>
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              <span class="elovia-price-was">{{ current_variant.compare_at_price | money }}</span>
+              {%- assign saved = current_variant.compare_at_price | minus: current_variant.price -%}
+              <span class="elovia-price-save">Save {{ saved | money }}</span>
+            {%- endif -%}
+          {%- else -%}
+            <span class="elovia-price-now">{{ section.settings.demo_price }}</span>
+            <span class="elovia-price-was">{{ section.settings.demo_compare }}</span>
+            <span class="elovia-price-save">Limited-time offer</span>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} ----- Short benefit bullets ----- {%- endcomment -%}
+        {%- if section.settings.hero_bullets != blank -%}
+          <ul class="elovia-hero-bullets">
+            {%- assign bullets = section.settings.hero_bullets | split: '|' -%}
+            {%- for b in bullets -%}
+              <li>{{ b | strip }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- comment -%} ----- PRODUCT FORM ----- {%- endcomment -%}
+        {%- form 'product', p, id: 'elovia-form', class: 'elovia-form', novalidate: 'novalidate' -%}
+
+          {%- comment -%} Variant option selectors (Size, Color, etc.) {%- endcomment -%}
+          {%- if p.variants.size > 1 -%}
+            {%- for option in p.options_with_values -%}
+              <div class="elovia-option" data-option-index="{{ forloop.index0 }}">
+                <div class="elovia-option-label">
+                  <span>{{ option.name }}:</span>
+                  <strong data-selected-for="{{ option.name | handle }}">{{ option.selected_value }}</strong>
+                  {%- if option.name contains 'Size' or option.name contains 'size' -%}
+                    <button type="button" class="elovia-sizeguide-link" data-open="sizeguide">Size guide</button>
+                  {%- endif -%}
+                </div>
+                <div class="elovia-swatches">
+                  {%- for value in option.values -%}
+                    <label class="elovia-swatch {% if option.selected_value == value %}is-selected{% endif %}">
+                      <input
+                        type="radio"
+                        name="option-{{ option.position }}"
+                        value="{{ value | escape }}"
+                        data-option-position="{{ option.position }}"
+                        {% if option.selected_value == value %}checked{% endif %}
+                      >
+                      <span>{{ value }}</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+
+          {%- comment -%} Master variant selector (hidden, keeps real variant id) {%- endcomment -%}
+          <select name="id" id="elovia-variant-id" class="elovia-visually-hidden" aria-hidden="true">
+            {%- for variant in p.variants -%}
+              <option
+                value="{{ variant.id }}"
+                {% if variant == current_variant %}selected{% endif %}
+                {% unless variant.available %}disabled{% endunless %}
+                data-price="{{ variant.price | money }}"
+                data-compare="{{ variant.compare_at_price | money }}"
+              >{{ variant.title }}</option>
+            {%- endfor -%}
+          </select>
+
+          {%- comment -%} ----- BUNDLE / QUANTITY OFFERS ----- {%- endcomment -%}
+          {%- if section.settings.show_bundles -%}
+            <div class="elovia-bundles">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'bundle' -%}
+                  <label class="elovia-bundle {% if block.settings.highlight %}is-best{% endif %}" {{ block.shopify_attributes }}>
+                    <input type="radio" name="elovia-qty-bundle" value="{{ block.settings.qty }}" {% if forloop.first %}checked{% endif %}>
+                    <span class="elovia-bundle-radio"></span>
+                    <span class="elovia-bundle-info">
+                      <span class="elovia-bundle-title">{{ block.settings.title }}</span>
+                      {%- if block.settings.subtitle != blank -%}<span class="elovia-bundle-sub">{{ block.settings.subtitle }}</span>{%- endif -%}
+                    </span>
+                    <span class="elovia-bundle-price">
+                      {%- if block.settings.price != blank -%}<b>{{ block.settings.price }}</b>{%- endif -%}
+                      {%- if block.settings.badge != blank -%}<em>{{ block.settings.badge }}</em>{%- endif -%}
+                    </span>
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+            <div class="elovia-qty">
+              <span>Quantity</span>
+              <div class="elovia-qty-ctrl">
+                <button type="button" data-qty="minus" aria-label="Decrease">−</button>
+                <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
+                <button type="button" data-qty="plus" aria-label="Increase">+</button>
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} ----- ADD TO CART ----- {%- endcomment -%}
+          <button type="submit" name="add" class="elovia-atc" {% if current_variant.available == false %}disabled{% endif %}>
+            <span class="elovia-atc-text">
+              {%- if current_variant.available == false -%}Sold out{%- else -%}{{ section.settings.atc_text }}{%- endif -%}
+            </span>
+          </button>
+
+          {%- if section.settings.show_paypal_note -%}
+            <p class="elovia-express-note">{{ section.settings.express_note }}</p>
+          {%- endif -%}
+        {%- endform -%}
+
+        {%- comment -%} ----- TRUST BADGES ----- {%- endcomment -%}
+        <div class="elovia-trust">
+          {%- assign trust = section.settings.trust_badges | split: '|' -%}
+          {%- for t in trust -%}
+            <div class="elovia-trust-item">✓ {{ t | strip }}</div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} ---------- 3. BENEFIT ICONS ROW ---------- {%- endcomment -%}
+    {%- assign icon_blocks = section.blocks | where: 'type', 'benefit' -%}
+    {%- if icon_blocks.size > 0 -%}
+      <div class="elovia-benefits">
+        {%- for block in icon_blocks -%}
+          <div class="elovia-benefit" {{ block.shopify_attributes }}>
+            <div class="elovia-benefit-ico">{{ block.settings.icon }}</div>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.text }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} ---------- 4. FEATURE STORY BLOCKS ---------- {%- endcomment -%}
+    {%- assign feature_blocks = section.blocks | where: 'type', 'feature' -%}
+    {%- for block in feature_blocks -%}
+      <div class="elovia-feature {% cycle 'is-left', 'is-right' %}" {{ block.shopify_attributes }}>
+        <div class="elovia-feature-media">
+          {%- if block.settings.image != blank -%}
+            <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" loading="lazy" width="800" height="800">
+          {%- else -%}
+            <div class="elovia-ph-block"><span>Add image</span></div>
+          {%- endif -%}
+        </div>
+        <div class="elovia-feature-text">
+          {%- if block.settings.tag != blank -%}<span class="elovia-feature-tag">{{ block.settings.tag }}</span>{%- endif -%}
+          <h2>{{ block.settings.title }}</h2>
+          <div class="elovia-rte">{{ block.settings.text }}</div>
+        </div>
+      </div>
+    {%- endfor -%}
+
+    {%- comment -%} ---------- 5. COMPARISON TABLE ---------- {%- endcomment -%}
+    {%- if section.settings.show_compare -%}
+      <div class="elovia-compare">
+        <h2>{{ section.settings.compare_heading }}</h2>
+        <div class="elovia-compare-grid">
+          <div class="elovia-compare-col elovia-compare-us">
+            <div class="elovia-compare-head">{{ section.settings.compare_us }}</div>
+            {%- assign rows = section.settings.compare_rows | newline_to_br | split: '<br />' -%}
+            {%- for r in rows -%}
+              {%- if r.strip != blank -%}<div class="elovia-compare-row elovia-yes">✓ {{ r | strip }}</div>{%- endif -%}
+            {%- endfor -%}
+          </div>
+          <div class="elovia-compare-col elovia-compare-them">
+            <div class="elovia-compare-head">{{ section.settings.compare_them }}</div>
+            {%- assign rows2 = section.settings.compare_rows_them | newline_to_br | split: '<br />' -%}
+            {%- for r in rows2 -%}
+              {%- if r.strip != blank -%}<div class="elovia-compare-row elovia-no">✕ {{ r | strip }}</div>{%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} ---------- 6. REVIEWS ---------- {%- endcomment -%}
+    {%- assign review_blocks = section.blocks | where: 'type', 'review' -%}
+    {%- if review_blocks.size > 0 -%}
+      <div class="elovia-reviews" id="elovia-reviews">
+        <div class="elovia-reviews-head">
+          <h2>{{ section.settings.reviews_heading }}</h2>
+          <div class="elovia-reviews-summary">
+            <span class="elovia-stars">★★★★★</span>
+            <strong>{{ section.settings.review_rating }}/5</strong>
+            <span>· {{ section.settings.review_count }} verified reviews</span>
+          </div>
+        </div>
+        <div class="elovia-reviews-grid">
+          {%- for block in review_blocks -%}
+            <figure class="elovia-review" {{ block.shopify_attributes }}>
+              <div class="elovia-review-top">
+                <span class="elovia-stars">★★★★★</span>
+                {%- if block.settings.verified %}<span class="elovia-verified">✓ Verified</span>{% endif -%}
+              </div>
+              <blockquote>{{ block.settings.text }}</blockquote>
+              <figcaption>
+                <strong>{{ block.settings.name }}</strong>
+                {%- if block.settings.meta != blank %}<span>{{ block.settings.meta }}</span>{% endif -%}
+              </figcaption>
+            </figure>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} ---------- 7. FAQ ---------- {%- endcomment -%}
+    {%- assign faq_blocks = section.blocks | where: 'type', 'faq' -%}
+    {%- if faq_blocks.size > 0 -%}
+      <div class="elovia-faq">
+        <h2>{{ section.settings.faq_heading }}</h2>
+        <div class="elovia-faq-list">
+          {%- for block in faq_blocks -%}
+            <details class="elovia-faq-item" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.q }}<span class="elovia-faq-plus"></span></summary>
+              <div class="elovia-faq-a elovia-rte">{{ block.settings.a }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} ---------- 8. GUARANTEE ---------- {%- endcomment -%}
+    {%- if section.settings.show_guarantee -%}
+      <div class="elovia-guarantee">
+        <div class="elovia-guarantee-ico">{{ section.settings.guarantee_icon }}</div>
+        <h2>{{ section.settings.guarantee_title }}</h2>
+        <p>{{ section.settings.guarantee_text }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} ---------- STICKY MOBILE ADD-TO-CART ---------- {%- endcomment -%}
+  <div class="elovia-sticky" data-elovia-sticky hidden>
+    <div class="elovia-sticky-info">
+      <strong>{{ p.title | default: section.settings.demo_title | truncate: 28 }}</strong>
+      <span data-sticky-price>{{ current_variant.price | money | default: section.settings.demo_price }}</span>
+    </div>
+    <button type="button" class="elovia-atc elovia-sticky-btn" data-sticky-atc>{{ section.settings.atc_text }}</button>
+  </div>
+
+  {%- comment -%} ---------- SIZE GUIDE MODAL ---------- {%- endcomment -%}
+  <div class="elovia-modal" data-modal="sizeguide" hidden>
+    <div class="elovia-modal-backdrop" data-close></div>
+    <div class="elovia-modal-box elovia-modal-wide" role="dialog" aria-modal="true" aria-label="Size guide">
+      <button type="button" class="elovia-modal-x" data-close aria-label="Close">×</button>
+      <div class="elovia-sc-head">
+        <h3>{{ p.title | default: section.settings.demo_title }}</h3>
+        <p class="elovia-sc-sub">{{ section.settings.sizeguide_title }}</p>
+      </div>
+      <div class="elovia-sc-how">
+        <b>How to find your size</b>
+        <ol>
+          <li>Measure snugly under your bust, around your ribcage (your <b>band</b>).</li>
+          <li>Measure around the fullest part of your bust.</li>
+          <li>Find your underbust number on the left of the chart.</li>
+          <li>Move across that row until you reach your bust measurement.</li>
+        </ol>
+        <p class="elovia-sc-formula">→ Your size = the <b>band number</b> on the left + the <b>cup letter</b> at the top.</p>
+      </div>
+      <div class="elovia-sc-toggle">
+        <button type="button" class="elovia-sc-unit is-on" data-unit="in">INCHES</button><span>|</span><button type="button" class="elovia-sc-unit" data-unit="cm">CM</button>
+      </div>
+      <div class="elovia-sc-scroll"><table class="elovia-sc-table" data-sc-table></table></div>
+      <p class="elovia-sc-example" data-sc-example></p>
+      {%- if section.settings.sizeguide_content != blank -%}
+        <div class="elovia-rte elovia-sc-note">{{ section.settings.sizeguide_content }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ============ STYLES ============ {%- endcomment -%}
+{% style %}
+  #elovia-{{ section.id }}.elovia { --e-radius: 14px; --e-line: #ececec; --e-ink: #1a1a1a; --e-muted:#6b6b6b; }
+{% endstyle %}
+<style>
+  .elovia * { box-sizing: border-box; }
+  .elovia { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; color: var(--e-ink); background: var(--elovia-bg, #fff); line-height: 1.55; }
+  .elovia img { max-width: 100%; display: block; }
+  .elovia h1,.elovia h2,.elovia h3 { margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .elovia .elovia-wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 60px; }
+  .elovia-visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+  /* Announce */
+  .elovia-announce { background: var(--elovia-accent-dark); color:#fff; text-align:center; font-size:13px; font-weight:600; padding:9px 12px; letter-spacing:.02em; }
+
+  /* Hero */
+  .elovia-hero { display:grid; grid-template-columns: 1fr; gap: 28px; }
+  @media (min-width: 900px){ .elovia-hero { grid-template-columns: 1.05fr .95fr; gap: 44px; align-items:start; } }
+
+  /* Gallery */
+  .elovia-gallery-main { position:relative; border-radius: var(--e-radius); overflow:hidden; background:#f5f5f5; aspect-ratio: 4/5; }
+  .elovia-slide { display:none; width:100%; height:100%; border:0; padding:0; background:none; cursor:zoom-in; }
+  .elovia-slide.is-active { display:block; }
+  .elovia-slide img { width:100%; height:100%; object-fit:cover; }
+  .elovia-ph-inner,.elovia-ph-block { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; background:linear-gradient(135deg,#efe9e4,#f7f3ef); color:#b09a86; }
+  .elovia-ph-inner span { font-size:26px; font-weight:800; letter-spacing:.28em; }
+  .elovia-ph-inner small { font-size:12px; letter-spacing:.04em; }
+  .elovia-thumbs { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .elovia-thumb { width:60px; height:74px; border-radius:9px; overflow:hidden; border:2px solid transparent; padding:0; cursor:pointer; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#b09a86; font-weight:700; }
+  .elovia-thumb img { width:100%; height:100%; object-fit:cover; }
+  .elovia-thumb.is-active { border-color: var(--elovia-accent); }
+
+  /* Buy box */
+  .elovia-eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:11.5px; font-weight:700; color: var(--elovia-accent-dark); margin-bottom:8px; }
+  .elovia-title { font-size: clamp(23px, 4.4vw, 33px); line-height:1.15; }
+  .elovia-rating { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0 4px; font-size:13.5px; }
+  .elovia-stars { color:#ffb400; letter-spacing:1px; }
+  .elovia-rating-count { color: var(--e-muted); text-decoration:underline; }
+  .elovia-sold { background:#fff2ec; color:#c2410c; font-weight:600; padding:2px 9px; border-radius:20px; font-size:12px; }
+  .elovia-price { display:flex; align-items:baseline; gap:11px; flex-wrap:wrap; margin:14px 0 6px; }
+  .elovia-price-now { font-size:29px; font-weight:800; }
+  .elovia-price-was { color:#9a9a9a; text-decoration:line-through; font-size:18px; }
+  .elovia-price-save { background: var(--elovia-accent); color:#fff; font-weight:700; font-size:12.5px; padding:3px 10px; border-radius:20px; }
+  .elovia-hero-bullets { list-style:none; padding:0; margin:14px 0 4px; display:grid; gap:7px; }
+  .elovia-hero-bullets li { position:relative; padding-left:26px; font-size:14.5px; }
+  .elovia-hero-bullets li::before { content:"✓"; position:absolute; left:0; top:0; color:var(--elovia-accent-dark); font-weight:800; }
+
+  /* Options / swatches */
+  .elovia-option { margin:18px 0; }
+  .elovia-option-label { display:flex; align-items:center; gap:8px; font-size:14px; margin-bottom:9px; }
+  .elovia-option-label strong { font-weight:700; }
+  .elovia-sizeguide-link { margin-left:auto; background:none; border:0; color:var(--elovia-accent-dark); text-decoration:underline; cursor:pointer; font-size:13px; }
+  .elovia-swatches { display:flex; gap:9px; flex-wrap:wrap; }
+  .elovia-swatch { position:relative; cursor:pointer; }
+  .elovia-swatch input { position:absolute; opacity:0; inset:0; cursor:pointer; }
+  .elovia-swatch span { display:inline-flex; align-items:center; justify-content:center; min-width:48px; height:44px; padding:0 14px; border:1.5px solid var(--e-line); border-radius:10px; font-size:14px; font-weight:600; transition:.15s; background:#fff; }
+  .elovia-swatch.is-selected span { border-color: var(--e-ink); background:var(--e-ink); color:#fff; }
+
+  /* Bundles */
+  .elovia-bundles { display:grid; gap:10px; margin:18px 0; }
+  .elovia-bundle { position:relative; display:flex; align-items:center; gap:12px; border:1.5px solid var(--e-line); border-radius:12px; padding:13px 15px; cursor:pointer; transition:.15s; }
+  .elovia-bundle:has(input:checked) { border-color:var(--elovia-accent-dark); background:#fbf7f4; box-shadow:0 0 0 1px var(--elovia-accent-dark); }
+  .elovia-bundle.is-best::after { content:"BEST VALUE"; position:absolute; top:-9px; right:14px; background:var(--elovia-accent); color:#fff; font-size:10px; font-weight:800; letter-spacing:.08em; padding:2px 8px; border-radius:20px; }
+  .elovia-bundle input { position:absolute; opacity:0; }
+  .elovia-bundle-radio { width:20px; height:20px; border-radius:50%; border:2px solid #ccc; flex:0 0 auto; position:relative; }
+  .elovia-bundle:has(input:checked) .elovia-bundle-radio { border-color:var(--elovia-accent-dark); }
+  .elovia-bundle:has(input:checked) .elovia-bundle-radio::after { content:""; position:absolute; inset:3px; border-radius:50%; background:var(--elovia-accent-dark); }
+  .elovia-bundle-info { display:flex; flex-direction:column; }
+  .elovia-bundle-title { font-weight:700; font-size:15px; }
+  .elovia-bundle-sub { font-size:12.5px; color:var(--e-muted); }
+  .elovia-bundle-price { margin-left:auto; text-align:right; }
+  .elovia-bundle-price b { display:block; font-size:15px; }
+  .elovia-bundle-price em { font-style:normal; font-size:12px; color:var(--elovia-accent-dark); font-weight:700; }
+
+  /* Qty */
+  .elovia-qty { display:flex; align-items:center; justify-content:space-between; margin:18px 0; font-size:14px; }
+  .elovia-qty-ctrl { display:flex; align-items:center; border:1.5px solid var(--e-line); border-radius:10px; overflow:hidden; }
+  .elovia-qty-ctrl button { width:42px; height:44px; border:0; background:#fafafa; font-size:20px; cursor:pointer; }
+  .elovia-qty-ctrl input { width:52px; height:44px; border:0; text-align:center; font-size:15px; -moz-appearance:textfield; }
+  .elovia-qty-ctrl input::-webkit-outer-spin-button,.elovia-qty-ctrl input::-webkit-inner-spin-button { -webkit-appearance:none; }
+
+  /* ATC */
+  .elovia-atc { width:100%; border:0; border-radius:12px; background:var(--elovia-accent); color:#fff; font-size:16.5px; font-weight:800; padding:17px; cursor:pointer; transition:.15s; letter-spacing:.01em; }
+  .elovia-atc:hover { background:var(--elovia-accent-dark); }
+  .elovia-atc:disabled { background:#c9c9c9; cursor:not-allowed; }
+  .elovia-express-note { text-align:center; color:var(--e-muted); font-size:12.5px; margin:10px 0 0; }
+  .elovia-trust { display:grid; grid-template-columns:repeat(2,1fr); gap:9px 16px; margin-top:18px; padding-top:18px; border-top:1px solid var(--e-line); }
+  .elovia-trust-item { font-size:13px; color:#444; }
+
+  /* Benefits */
+  .elovia-benefits { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin:56px 0; }
+  @media (min-width:760px){ .elovia-benefits { grid-template-columns:repeat(4,1fr); } }
+  .elovia-benefit { text-align:center; padding:6px; }
+  .elovia-benefit-ico { font-size:34px; margin-bottom:8px; }
+  .elovia-benefit h3 { font-size:15.5px; margin-bottom:5px; }
+  .elovia-benefit p { font-size:13.5px; color:var(--e-muted); margin:0; }
+
+  /* Feature */
+  .elovia-feature { display:grid; grid-template-columns:1fr; gap:24px; align-items:center; margin:56px 0; }
+  @media (min-width:820px){ .elovia-feature { grid-template-columns:1fr 1fr; gap:44px; } .elovia-feature.is-right .elovia-feature-media { order:2; } }
+  .elovia-feature-media img,.elovia-ph-block { border-radius:var(--e-radius); aspect-ratio:1/1; object-fit:cover; }
+  .elovia-ph-block { display:flex; align-items:center; justify-content:center; color:#b09a86; font-weight:700; }
+  .elovia-feature-tag { display:inline-block; text-transform:uppercase; letter-spacing:.14em; font-size:11px; font-weight:700; color:var(--elovia-accent-dark); margin-bottom:10px; }
+  .elovia-feature-text h2 { font-size:clamp(21px,3.6vw,28px); margin-bottom:12px; }
+  .elovia-rte { font-size:15px; color:#3a3a3a; }
+  .elovia-rte p { margin:0 0 10px; }
+
+  /* Compare */
+  .elovia-compare { margin:64px 0; text-align:center; }
+  .elovia-compare h2 { font-size:clamp(22px,3.8vw,30px); margin-bottom:26px; }
+  .elovia-compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:760px; margin:0 auto; text-align:left; }
+  .elovia-compare-col { border:1.5px solid var(--e-line); border-radius:var(--e-radius); overflow:hidden; }
+  .elovia-compare-us { border-color:var(--elovia-accent-dark); box-shadow:0 8px 30px rgba(0,0,0,.06); }
+  .elovia-compare-head { text-align:center; font-weight:800; padding:14px; font-size:15px; }
+  .elovia-compare-us .elovia-compare-head { background:var(--elovia-accent-dark); color:#fff; }
+  .elovia-compare-them .elovia-compare-head { background:#f3f3f3; color:#666; }
+  .elovia-compare-row { padding:12px 15px; font-size:13.5px; border-top:1px solid var(--e-line); }
+  .elovia-yes { color:#166534; } .elovia-no { color:#9a9a9a; }
+
+  /* Reviews */
+  .elovia-reviews { margin:64px 0; }
+  .elovia-reviews-head { text-align:center; margin-bottom:26px; }
+  .elovia-reviews-head h2 { font-size:clamp(22px,3.8vw,30px); }
+  .elovia-reviews-summary { margin-top:8px; font-size:14px; color:var(--e-muted); display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap; }
+  .elovia-reviews-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+  @media (min-width:720px){ .elovia-reviews-grid { grid-template-columns:repeat(3,1fr); } }
+  .elovia-review { border:1px solid var(--e-line); border-radius:var(--e-radius); padding:20px; margin:0; background:#fff; }
+  .elovia-review-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .elovia-verified { font-size:11.5px; color:#166534; font-weight:600; }
+  .elovia-review blockquote { margin:0 0 14px; font-size:14.5px; }
+  .elovia-review figcaption { font-size:13px; } .elovia-review figcaption strong { display:block; } .elovia-review figcaption span { color:var(--e-muted); }
+
+  /* FAQ */
+  .elovia-faq { margin:64px auto; max-width:760px; }
+  .elovia-faq h2 { font-size:clamp(22px,3.8vw,30px); text-align:center; margin-bottom:24px; }
+  .elovia-faq-item { border-bottom:1px solid var(--e-line); }
+  .elovia-faq-item summary { list-style:none; cursor:pointer; padding:18px 4px; font-weight:600; font-size:15.5px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .elovia-faq-item summary::-webkit-details-marker { display:none; }
+  .elovia-faq-plus { width:16px; height:16px; position:relative; flex:0 0 auto; }
+  .elovia-faq-plus::before,.elovia-faq-plus::after { content:""; position:absolute; background:var(--e-ink); transition:.2s; }
+  .elovia-faq-plus::before { top:7px; left:0; width:16px; height:2px; }
+  .elovia-faq-plus::after { top:0; left:7px; width:2px; height:16px; }
+  .elovia-faq-item[open] .elovia-faq-plus::after { transform:rotate(90deg); opacity:0; }
+  .elovia-faq-a { padding:0 4px 18px; font-size:14.5px; color:#444; }
+
+  /* Guarantee */
+  .elovia-guarantee { text-align:center; max-width:640px; margin:64px auto 0; padding:34px 24px; border:1.5px dashed var(--elovia-accent); border-radius:var(--e-radius); background:#fbf7f4; }
+  .elovia-guarantee-ico { font-size:40px; margin-bottom:10px; }
+  .elovia-guarantee h2 { font-size:22px; margin-bottom:8px; }
+  .elovia-guarantee p { color:#444; font-size:14.5px; margin:0; }
+
+  /* Sticky */
+  .elovia-sticky { position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; align-items:center; gap:12px; padding:10px 14px; background:#fff; box-shadow:0 -6px 24px rgba(0,0,0,.12); }
+  .elovia-sticky[hidden]{ display:none; }
+  @media (min-width:900px){ .elovia-sticky { display:none !important; } }
+  .elovia-sticky-info { display:flex; flex-direction:column; line-height:1.2; }
+  .elovia-sticky-info strong { font-size:13px; } .elovia-sticky-info span { font-size:15px; font-weight:800; }
+  .elovia-sticky-btn { width:auto; margin-left:auto; padding:13px 22px; font-size:15px; white-space:nowrap; }
+
+  /* Modal */
+  .elovia-modal { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:18px; }
+  .elovia-modal[hidden]{ display:none; }
+  .elovia-modal-backdrop { position:absolute; inset:0; background:rgba(0,0,0,.5); }
+  .elovia-modal-box { position:relative; background:#fff; border-radius:var(--e-radius); max-width:560px; width:100%; max-height:85vh; overflow:auto; padding:26px; }
+  .elovia-modal-x { position:absolute; top:12px; right:14px; border:0; background:none; font-size:26px; cursor:pointer; line-height:1; }
+  .elovia-modal-box h3 { margin-bottom:14px; font-size:19px; }
+  .elovia-modal-box table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .elovia-modal-box th,.elovia-modal-box td { border:1px solid var(--e-line); padding:8px 10px; text-align:center; }
+  .elovia-modal-box th { background:#f7f7f7; }
+  .elovia-modal-wide { max-width:840px; }
+  .elovia-sc-head { text-align:center; } .elovia-sc-head h3 { margin-bottom:2px; font-size:18px; } .elovia-sc-sub { color:var(--e-muted); font-size:14px; margin:0; }
+  .elovia-sc-how { text-align:center; margin:16px 0; font-size:14px; color:#333; } .elovia-sc-how b { display:block; font-size:15px; margin-bottom:6px; }
+  .elovia-sc-how ol { text-align:left; max-width:520px; margin:0 auto; padding-left:20px; }
+  .elovia-sc-formula { margin:10px 0 0; font-weight:600; }
+  .elovia-sc-toggle { text-align:center; margin:14px 0 4px; color:#c9bcaa; }
+  .elovia-sc-unit { background:none; border:0; font-weight:800; font-size:14px; letter-spacing:.05em; cursor:pointer; color:#c9bcaa; padding:4px 8px; }
+  .elovia-sc-unit.is-on { color:var(--elovia-accent); }
+  .elovia-sc-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:8px; }
+  .elovia-sc-table { min-width:720px; margin-top:8px; }
+  .elovia-sc-table th,.elovia-sc-table td { border:1px solid var(--e-line); padding:8px 9px; text-align:center; font-size:12.5px; white-space:nowrap; }
+  .elovia-sc-table th { background:#f4efe9; font-weight:800; }
+  .elovia-sc-table td:first-child,.elovia-sc-table th:first-child { background:#f4efe9; font-weight:800; position:sticky; left:0; }
+  .elovia-sc-table tr:nth-child(even) td { background:#fbf8f4; }
+  .elovia-sc-example { text-align:center; font-size:14px; color:#333; margin:16px 0 0; } .elovia-sc-example b { color:var(--elovia-accent-dark); }
+  .elovia-sc-note { margin-top:16px; padding-top:14px; border-top:1px solid var(--e-line); }
+</style>
+
+{%- comment -%} ============ SCRIPT ============ {%- endcomment -%}
+<script>
+(function(){
+  var root = document.getElementById('elovia-{{ section.id }}');
+  if(!root) return;
+
+  /* ----- Gallery ----- */
+  var slides = root.querySelectorAll('.elovia-slide');
+  var thumbs = root.querySelectorAll('.elovia-thumb');
+  function showSlide(i){
+    slides.forEach(function(s,idx){ s.classList.toggle('is-active', idx===i); });
+    thumbs.forEach(function(t,idx){ t.classList.toggle('is-active', idx===i); });
+  }
+  thumbs.forEach(function(t){ t.addEventListener('click', function(){ showSlide(+t.dataset.thumb); }); });
+  slides.forEach(function(s){ s.addEventListener('click', function(){
+    var next = (+s.dataset.slide + 1) % slides.length; showSlide(next);
+  }); });
+
+  /* ----- Variant selection ----- */
+  var variants = {{ product.variants | json }};
+  var master = root.querySelector('#elovia-variant-id');
+  var optionInputs = root.querySelectorAll('.elovia-swatch input');
+  var priceNow = root.querySelector('.elovia-price-now');
+  var priceWas = root.querySelector('.elovia-price-was');
+  var stickyPrice = root.querySelector('[data-sticky-price]');
+  var atcBtn = root.querySelector('.elovia-atc:not(.elovia-sticky-btn)');
+  var atcText = atcBtn ? atcBtn.querySelector('.elovia-atc-text') : null;
+
+  function selectedOptions(){
+    var opts = [];
+    root.querySelectorAll('.elovia-swatch input:checked').forEach(function(inp){
+      opts[(+inp.dataset.optionPosition)-1] = inp.value;
+    });
+    return opts;
+  }
+  function money(cents){
+    try { return '$' + (cents/100).toFixed(2); } catch(e){ return ''; }
+  }
+  function updateVariant(){
+    if(!variants || !variants.length) return;
+    var chosen = selectedOptions();
+    var match = variants.find(function(v){
+      return v.options.every(function(o,i){ return !chosen[i] || o === chosen[i]; });
+    });
+    if(!match) return;
+    if(master) master.value = match.id;
+    if(priceNow) priceNow.textContent = money(match.price);
+    if(stickyPrice) stickyPrice.textContent = money(match.price);
+    if(priceWas){
+      if(match.compare_at_price && match.compare_at_price > match.price){
+        priceWas.style.display=''; priceWas.textContent = money(match.compare_at_price);
+      } else { priceWas.style.display='none'; }
+    }
+    if(atcBtn){
+      atcBtn.disabled = !match.available;
+      if(atcText) atcText.textContent = match.available ? '{{ section.settings.atc_text }}' : 'Sold out';
+    }
+    // update selected labels
+    root.querySelectorAll('.elovia-swatch').forEach(function(l){
+      l.classList.toggle('is-selected', l.querySelector('input').checked);
+    });
+  }
+  optionInputs.forEach(function(inp){ inp.addEventListener('change', updateVariant); });
+
+  /* ----- Bundle => quantity ----- */
+  var qtyInput = root.querySelector('input[name="quantity"]');
+  root.querySelectorAll('input[name="elovia-qty-bundle"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      var form = root.querySelector('#elovia-form');
+      var hidden = form.querySelector('input[name="quantity"]') || document.createElement('input');
+      hidden.type='hidden'; hidden.name='quantity'; hidden.value = r.value;
+      if(!hidden.parentNode) form.appendChild(hidden);
+    });
+  });
+
+  /* ----- Quantity stepper ----- */
+  if(qtyInput){
+    root.querySelectorAll('[data-qty]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var v = parseInt(qtyInput.value,10)||1;
+        v = b.dataset.qty==='plus' ? v+1 : Math.max(1, v-1);
+        qtyInput.value = v;
+      });
+    });
+  }
+
+  /* ----- Size guide modal ----- */
+  function openModal(name){ var m=root.querySelector('[data-modal="'+name+'"]'); if(m){ m.hidden=false; document.body.style.overflow='hidden'; } }
+  function closeModals(){ root.querySelectorAll('.elovia-modal').forEach(function(m){ m.hidden=true; }); document.body.style.overflow=''; }
+  root.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ openModal(b.dataset.open); }); });
+  root.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', closeModals); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModals(); });
+
+  /* ----- Size chart (inches base data; CM auto-converted) ----- */
+  var scCups=['B','C','D','DD/E','DDD/F','G','H'];
+  var scData=[
+    {b:32,ub:[23.6,25.2],c:[[27.6,30.1],[28.5,31.1],[29.5,32.1],[30.5,33.1],[31.5,34.1],[32.5,35],[33.5,36]]},
+    {b:34,ub:[25.2,26.8],c:[[29.1,31.7],[30.1,32.7],[31.1,33.7],[32.1,34.6],[33.1,35.6],[34.1,36.6],[35,37.6]]},
+    {b:36,ub:[26.8,28.3],c:[[30.7,33.3],[31.7,34.3],[32.7,35.2],[33.7,36.2],[34.6,37.2],[35.6,38.2],[36.6,39.2]]},
+    {b:38,ub:[28.3,29.9],c:[[32.3,34.8],[33.3,35.8],[34.3,36.8],[35.2,37.8],[36.2,38.8],[37.2,39.8],[38.2,40.8]]},
+    {b:40,ub:[31.5,33.1],c:[[35.4,38],[36.4,39],[37.4,40],[38.4,40.9],[39.4,41.9],[40.4,42.9],[41.3,43.9]]},
+    {b:42,ub:[33.1,34.6],c:[[37,39.6],[38,40.6],[39,41.5],[40,42.5],[40.9,43.5],[41.9,44.5],[42.9,45.5]]},
+    {b:44,ub:[34.6,36.2],c:[[38.6,41.1],[39.6,42.1],[40.6,43.1],[41.5,44.1],[42.5,45.1],[43.5,46.1],[44.5,47.1]]},
+    {b:46,ub:[36.2,37.8],c:[[40.2,42.7],[41.1,43.7],[42.1,44.7],[43.1,45.7],[44.1,46.7],[45.1,47.6],[46.1,48.6]]},
+    {b:48,ub:[37.8,39.4],c:[[41.7,44.3],[42.7,45.3],[43.7,46.3],[44.7,47.2],[45.7,48.2],[46.7,49.2],[47.6,50.2]]},
+    {b:50,ub:[39.4,40.9],c:[[43.3,45.9],[44.3,46.9],[45.3,47.8],[46.3,48.8],[47.2,49.8],[48.2,50.8],[49.2,51.8]]}
+  ];
+  function scConv(v,u){ return u==='cm' ? Math.round(v*2.54*10)/10 : v; }
+  function scRange(r,u){ return scConv(r[0],u)+' – '+scConv(r[1],u); }
+  function scRender(u){
+    var t=root.querySelector('[data-sc-table]'); if(!t) return;
+    var head='<tr><th>Band</th><th>Underbust</th>'+scCups.map(function(c){return '<th>Cup '+c+'</th>';}).join('')+'</tr>';
+    var rows=scData.map(function(r){
+      return '<tr><td>'+r.b+'</td><td>'+scRange(r.ub,u)+'</td>'+r.c.map(function(c){return '<td>'+scRange(c,u)+'</td>';}).join('')+'</tr>';
+    }).join('');
+    t.innerHTML=head+rows;
+    var ex=root.querySelector('[data-sc-example]');
+    if(ex){ ex.innerHTML = u==='cm'
+      ? 'Example: Underbust 70 cm, Bust 85 cm → find 70 on the left, move across to 85 → Size: <b>36D</b>'
+      : 'Example: Underbust 27.5", Bust 33.5" → find 27.5 on the left, move across to 33.5 → Size: <b>36D</b>'; }
+  }
+  root.querySelectorAll('.elovia-sc-unit').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      root.querySelectorAll('.elovia-sc-unit').forEach(function(x){ x.classList.remove('is-on'); }); btn.classList.add('is-on');
+      scRender(btn.dataset.unit);
+    });
+  });
+  scRender('in');
+
+  /* ----- Sticky bar on scroll ----- */
+  var sticky = root.querySelector('[data-elovia-sticky]');
+  var buybox = root.querySelector('.elovia-buybox');
+  if(sticky && buybox && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ sticky.hidden = en.isIntersecting; });
+    }, { rootMargin: '-120px 0px 0px 0px' });
+    io.observe(buybox);
+  }
+  var stickyAtc = root.querySelector('[data-sticky-atc]');
+  if(stickyAtc && atcBtn){ stickyAtc.addEventListener('click', function(){ atcBtn.click(); }); }
+
+  updateVariant();
+})();
+</script>
+
+{%- comment -%} ============ SCHEMA ============ {%- endcomment -%}
+{% schema %}
+{
+  "name": "Elovia Product Page",
+  "tag": "section",
+  "class": "elovia-section",
+  "settings": [
+    { "type": "header", "content": "Brand colors" },
+    { "type": "color", "id": "accent_color", "label": "Accent (buttons)", "default": "#c97b5a" },
+    { "type": "color", "id": "accent_dark", "label": "Accent dark", "default": "#a15a3c" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+
+    { "type": "header", "content": "Announcement bar" },
+    { "type": "checkbox", "id": "show_announcement", "label": "Show announcement bar", "default": true },
+    { "type": "text", "id": "announcement_text", "label": "Text", "default": "FREE US SHIPPING ON ORDERS $50+  •  30-DAY FIT GUARANTEE" },
+
+    { "type": "header", "content": "Product header" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Plus-Size Cooling Comfort" },
+    { "type": "text", "id": "demo_title", "label": "Demo title (used if no product)", "default": "Elovia Cooling Full-Coverage Minimizer Bra" },
+    { "type": "text", "id": "demo_price", "label": "Demo price", "default": "$39.95" },
+    { "type": "text", "id": "demo_compare", "label": "Demo compare-at price", "default": "$69.95" },
+    { "type": "text", "id": "review_rating", "label": "Rating value", "default": "4.8" },
+    { "type": "text", "id": "review_count", "label": "Review count", "default": "2,417" },
+    { "type": "text", "id": "sold_badge", "label": "Urgency badge", "default": "Over 40,000 sold" },
+    { "type": "textarea", "id": "hero_bullets", "label": "Hero bullets (separate with | )", "default": "All-day cooling fabric keeps you fresh | Full coverage — no back or side bulge | Wide, cushioned straps that won't dig in | Wireless support that feels like nothing" },
+
+    { "type": "header", "content": "Buy button" },
+    { "type": "text", "id": "atc_text", "label": "Add-to-cart text", "default": "ADD TO CART" },
+    { "type": "checkbox", "id": "show_bundles", "label": "Show bundle offers (instead of quantity)", "default": true },
+    { "type": "checkbox", "id": "show_paypal_note", "label": "Show express-checkout note", "default": true },
+    { "type": "text", "id": "express_note", "label": "Express note", "default": "Secure checkout · Shop Pay · PayPal · Visa · Mastercard" },
+    { "type": "textarea", "id": "trust_badges", "label": "Trust badges (separate with | )", "default": "Free US shipping over $50 | 30-day easy returns | 40,000+ happy customers | Ships in 24 hours" },
+
+    { "type": "header", "content": "Comparison" },
+    { "type": "checkbox", "id": "show_compare", "label": "Show comparison", "default": true },
+    { "type": "text", "id": "compare_heading", "label": "Heading", "default": "Why women switch to Elovia" },
+    { "type": "text", "id": "compare_us", "label": "Our column title", "default": "Elovia Minimizer" },
+    { "type": "text", "id": "compare_them", "label": "Their column title", "default": "Ordinary bras" },
+    { "type": "textarea", "id": "compare_rows", "label": "Our points (one per line)", "default": "Cooling, breathable fabric\nTrue full coverage — no bulge\nWide no-dig cushioned straps\nWireless all-day support\nSmooths under any outfit" },
+    { "type": "textarea", "id": "compare_rows_them", "label": "Their points (one per line)", "default": "Traps heat and sweat\nSpillover at back and sides\nThin straps that dig in\nUncomfortable underwires\nVisible lines and lumps" },
+
+    { "type": "header", "content": "Reviews block" },
+    { "type": "text", "id": "reviews_heading", "label": "Heading", "default": "Loved by 40,000+ women" },
+
+    { "type": "header", "content": "FAQ" },
+    { "type": "text", "id": "faq_heading", "label": "Heading", "default": "Frequently asked questions" },
+
+    { "type": "header", "content": "Guarantee" },
+    { "type": "checkbox", "id": "show_guarantee", "label": "Show guarantee", "default": true },
+    { "type": "text", "id": "guarantee_icon", "label": "Icon (emoji)", "default": "🤍" },
+    { "type": "text", "id": "guarantee_title", "label": "Title", "default": "Our 30-Day Perfect-Fit Guarantee" },
+    { "type": "textarea", "id": "guarantee_text", "label": "Text", "default": "If your Elovia bra isn't the most comfortable one you own, send it back within 30 days for a full refund — no questions asked. We're that confident you'll love it." },
+
+    { "type": "header", "content": "Size guide" },
+    { "type": "text", "id": "sizeguide_title", "label": "Subtitle (under product name)", "default": "Size Chart" },
+    { "type": "richtext", "id": "sizeguide_content", "label": "Optional note under the chart", "default": "" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit icon",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "❄️" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Stays Cool" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Breathable fabric wicks heat so you stay dry all day." }
+      ]
+    },
+    {
+      "type": "feature",
+      "name": "Feature story",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "tag", "label": "Tag", "default": "The Fabric" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Cooling comfort, built in" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Our signature cooling knit is engineered to move sweat away from your skin, keeping you fresh from morning to night.</p>" }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Review text", "default": "The most comfortable bra I've ever worn. No more back bulge and it actually keeps me cool." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Jessica M." },
+        { "type": "text", "id": "meta", "label": "Meta", "default": "Size XL · Verified Buyer" },
+        { "type": "checkbox", "id": "verified", "label": "Show verified badge", "default": true }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        { "type": "text", "id": "q", "label": "Question", "default": "How do I choose my size?" },
+        { "type": "richtext", "id": "a", "label": "Answer", "default": "<p>Use our size guide above — measure your band and bust, then match to the chart. When in doubt, size up for extra comfort.</p>" }
+      ]
+    },
+    {
+      "type": "bundle",
+      "name": "Bundle offer",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Buy 2" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Most popular" },
+        { "type": "text", "id": "price", "label": "Price", "default": "$59.95" },
+        { "type": "text", "id": "badge", "label": "Badge", "default": "Save $20" },
+        { "type": "number", "id": "qty", "label": "Quantity added to cart", "default": 2 },
+        { "type": "checkbox", "id": "highlight", "label": "Mark as best value", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Elovia Product Page",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "❄️", "title": "Stays Cool", "text": "Breathable fabric wicks heat so you stay dry all day." } },
+        { "type": "benefit", "settings": { "icon": "🛡️", "title": "Full Coverage", "text": "Smooths back and sides — zero bulge under clothes." } },
+        { "type": "benefit", "settings": { "icon": "☁️", "title": "No-Dig Straps", "text": "Wide cushioned straps distribute weight comfortably." } },
+        { "type": "benefit", "settings": { "icon": "🎯", "title": "Wireless Support", "text": "Lift and shape without a single uncomfortable wire." } },
+        { "type": "feature", "settings": { "tag": "The Fabric", "title": "Cooling comfort, built in", "text": "<p>Our signature cooling knit moves sweat away from your skin, keeping you fresh from morning to night — no more sticky, sweaty afternoons.</p>" } },
+        { "type": "feature", "settings": { "tag": "The Fit", "title": "Full coverage that smooths everything", "text": "<p>A wider back and side panels gently smooth away bulge, so you look sleek under any top or dress.</p>" } },
+        { "type": "review", "settings": { "text": "The most comfortable bra I've ever worn. No more back bulge and it actually keeps me cool.", "name": "Jessica M.", "meta": "Size XL · Verified Buyer" } },
+        { "type": "review", "settings": { "text": "Finally a full-coverage bra that doesn't dig into my shoulders. Ordered two more the same week.", "name": "Danielle R.", "meta": "Size 2XL · Verified Buyer" } },
+        { "type": "review", "settings": { "text": "Wore it on a hot summer day and stayed dry all afternoon. Worth every penny.", "name": "Maria T.", "meta": "Size L · Verified Buyer" } },
+        { "type": "bundle", "settings": { "title": "Buy 1", "subtitle": "Try it out", "price": "$39.95", "badge": "", "qty": 1 } },
+        { "type": "bundle", "settings": { "title": "Buy 2", "subtitle": "Most popular", "price": "$59.95", "badge": "Save $20", "qty": 2, "highlight": true } },
+        { "type": "bundle", "settings": { "title": "Buy 3", "subtitle": "Best value", "price": "$79.95", "badge": "Save $40", "qty": 3 } },
+        { "type": "faq", "settings": { "q": "How do I choose my size?", "a": "<p>Use our size guide above — measure your band and bust, then match to the chart. When in doubt, size up for extra comfort.</p>" } },
+        { "type": "faq", "settings": { "q": "Is it really wireless?", "a": "<p>Yes. Elovia uses structured panels instead of wires for support you can wear all day.</p>" } },
+        { "type": "faq", "settings": { "q": "How do I wash it?", "a": "<p>Machine wash cold on a gentle cycle and lay flat to dry to keep the cooling fabric at its best.</p>" } },
+        { "type": "faq", "settings": { "q": "What is your return policy?", "a": "<p>We offer a 30-day fit guarantee. If it's not perfect, return it for a full refund.</p>" } },
+        { "type": "faq", "settings": { "q": "How fast is shipping?", "a": "<p>Orders ship from the US within 24 hours and typically arrive in 3–7 business days.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
