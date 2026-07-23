@@ -720,104 +720,377 @@
   "tag": "section",
   "class": "elovia-section",
   "settings": [
-    { "type": "header", "content": "Brand colors" },
-    { "type": "color", "id": "accent_color", "label": "Accent (buttons)", "default": "#c97b5a" },
-    { "type": "color", "id": "accent_dark", "label": "Accent dark", "default": "#a15a3c" },
-    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
-
-    { "type": "header", "content": "Announcement bar" },
-    { "type": "checkbox", "id": "show_announcement", "label": "Show announcement bar", "default": true },
-    { "type": "text", "id": "announcement_text", "label": "Text", "default": "FREE US SHIPPING ON ORDERS $50+  •  30-DAY FIT GUARANTEE" },
-
-    { "type": "header", "content": "Product header" },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Plus-Size Cooling Comfort" },
-    { "type": "text", "id": "demo_title", "label": "Demo title (used if no product)", "default": "Elovia Cooling Full-Coverage Minimizer Bra" },
-    { "type": "text", "id": "demo_price", "label": "Demo price", "default": "$39.95" },
-    { "type": "text", "id": "demo_compare", "label": "Demo compare-at price", "default": "$69.95" },
-    { "type": "text", "id": "review_rating", "label": "Rating value", "default": "4.8" },
-    { "type": "text", "id": "review_count", "label": "Review count", "default": "2,417" },
-    { "type": "text", "id": "sold_badge", "label": "Urgency badge", "default": "Over 40,000 sold" },
-    { "type": "textarea", "id": "hero_bullets", "label": "Hero bullets (separate with | )", "default": "All-day cooling fabric keeps you fresh | Full coverage — no back or side bulge | Wide, cushioned straps that won't dig in | Wireless support that feels like nothing" },
-
-    { "type": "header", "content": "Buy button" },
-    { "type": "text", "id": "atc_text", "label": "Add-to-cart text", "default": "ADD TO CART" },
-    { "type": "checkbox", "id": "show_bundles", "label": "Show bundle offers (instead of quantity)", "default": true },
-    { "type": "checkbox", "id": "show_paypal_note", "label": "Show express-checkout note", "default": true },
-    { "type": "text", "id": "express_note", "label": "Express note", "default": "Secure checkout · Shop Pay · PayPal · Visa · Mastercard" },
-    { "type": "textarea", "id": "trust_badges", "label": "Trust badges (separate with | )", "default": "Free US shipping over $50 | 30-day easy returns | 40,000+ happy customers | Ships in 24 hours" },
-
-    { "type": "header", "content": "Comparison" },
-    { "type": "checkbox", "id": "show_compare", "label": "Show comparison", "default": true },
-    { "type": "text", "id": "compare_heading", "label": "Heading", "default": "Why women switch to Elovia" },
-    { "type": "text", "id": "compare_us", "label": "Our column title", "default": "Elovia Minimizer" },
-    { "type": "text", "id": "compare_them", "label": "Their column title", "default": "Ordinary bras" },
-    { "type": "textarea", "id": "compare_rows", "label": "Our points (one per line)", "default": "Cooling, breathable fabric\nTrue full coverage — no bulge\nWide no-dig cushioned straps\nWireless all-day support\nSmooths under any outfit" },
-    { "type": "textarea", "id": "compare_rows_them", "label": "Their points (one per line)", "default": "Traps heat and sweat\nSpillover at back and sides\nThin straps that dig in\nUncomfortable underwires\nVisible lines and lumps" },
-
-    { "type": "header", "content": "Reviews block" },
-    { "type": "text", "id": "reviews_heading", "label": "Heading", "default": "Loved by 40,000+ women" },
-
-    { "type": "header", "content": "FAQ" },
-    { "type": "text", "id": "faq_heading", "label": "Heading", "default": "Frequently asked questions" },
-
-    { "type": "header", "content": "Guarantee" },
-    { "type": "checkbox", "id": "show_guarantee", "label": "Show guarantee", "default": true },
-    { "type": "text", "id": "guarantee_icon", "label": "Icon (emoji)", "default": "🤍" },
-    { "type": "text", "id": "guarantee_title", "label": "Title", "default": "Our 30-Day Perfect-Fit Guarantee" },
-    { "type": "textarea", "id": "guarantee_text", "label": "Text", "default": "If your Elovia bra isn't the most comfortable one you own, send it back within 30 days for a full refund — no questions asked. We're that confident you'll love it." },
-
-    { "type": "header", "content": "Size guide" },
-    { "type": "text", "id": "sizeguide_title", "label": "Subtitle (under product name)", "default": "Size Chart" },
-    { "type": "richtext", "id": "sizeguide_content", "label": "Optional note under the chart", "default": "" }
+    {
+      "type": "header",
+      "content": "Brand colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (buttons)",
+      "default": "#c97b5a"
+    },
+    {
+      "type": "color",
+      "id": "accent_dark",
+      "label": "Accent dark",
+      "default": "#a15a3c"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Announcement bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Text",
+      "default": "FREE US SHIPPING ON ORDERS $50+  •  30-DAY FIT GUARANTEE"
+    },
+    {
+      "type": "header",
+      "content": "Product header"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Plus-Size Cooling Comfort"
+    },
+    {
+      "type": "text",
+      "id": "demo_title",
+      "label": "Demo title (used if no product)",
+      "default": "Elovia Cooling Full-Coverage Minimizer Bra"
+    },
+    {
+      "type": "text",
+      "id": "demo_price",
+      "label": "Demo price",
+      "default": "$39.95"
+    },
+    {
+      "type": "text",
+      "id": "demo_compare",
+      "label": "Demo compare-at price",
+      "default": "$69.95"
+    },
+    {
+      "type": "text",
+      "id": "review_rating",
+      "label": "Rating value",
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review count",
+      "default": "2,417"
+    },
+    {
+      "type": "text",
+      "id": "sold_badge",
+      "label": "Urgency badge",
+      "default": "Over 40,000 sold"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_bullets",
+      "label": "Hero bullets (separate with | )",
+      "default": "All-day cooling fabric keeps you fresh | Full coverage — no back or side bulge | Wide, cushioned straps that won't dig in | Wireless support that feels like nothing"
+    },
+    {
+      "type": "header",
+      "content": "Buy button"
+    },
+    {
+      "type": "text",
+      "id": "atc_text",
+      "label": "Add-to-cart text",
+      "default": "ADD TO CART"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bundles",
+      "label": "Show bundle offers (instead of quantity)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_paypal_note",
+      "label": "Show express-checkout note",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "express_note",
+      "label": "Express note",
+      "default": "Secure checkout · Shop Pay · PayPal · Visa · Mastercard"
+    },
+    {
+      "type": "textarea",
+      "id": "trust_badges",
+      "label": "Trust badges (separate with | )",
+      "default": "Free US shipping over $50 | 30-day easy returns | 40,000+ happy customers | Ships in 24 hours"
+    },
+    {
+      "type": "header",
+      "content": "Comparison"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare",
+      "label": "Show comparison",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "compare_heading",
+      "label": "Heading",
+      "default": "Why women switch to Elovia"
+    },
+    {
+      "type": "text",
+      "id": "compare_us",
+      "label": "Our column title",
+      "default": "Elovia Minimizer"
+    },
+    {
+      "type": "text",
+      "id": "compare_them",
+      "label": "Their column title",
+      "default": "Ordinary bras"
+    },
+    {
+      "type": "textarea",
+      "id": "compare_rows",
+      "label": "Our points (one per line)",
+      "default": "Cooling, breathable fabric\nTrue full coverage — no bulge\nWide no-dig cushioned straps\nWireless all-day support\nSmooths under any outfit"
+    },
+    {
+      "type": "textarea",
+      "id": "compare_rows_them",
+      "label": "Their points (one per line)",
+      "default": "Traps heat and sweat\nSpillover at back and sides\nThin straps that dig in\nUncomfortable underwires\nVisible lines and lumps"
+    },
+    {
+      "type": "header",
+      "content": "Reviews block"
+    },
+    {
+      "type": "text",
+      "id": "reviews_heading",
+      "label": "Heading",
+      "default": "Loved by 40,000+ women"
+    },
+    {
+      "type": "header",
+      "content": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "Heading",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "header",
+      "content": "Guarantee"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_guarantee",
+      "label": "Show guarantee",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "guarantee_icon",
+      "label": "Icon (emoji)",
+      "default": "🤍"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_title",
+      "label": "Title",
+      "default": "Our 30-Day Perfect-Fit Guarantee"
+    },
+    {
+      "type": "textarea",
+      "id": "guarantee_text",
+      "label": "Text",
+      "default": "If your Elovia bra isn't the most comfortable one you own, send it back within 30 days for a full refund — no questions asked. We're that confident you'll love it."
+    },
+    {
+      "type": "header",
+      "content": "Size guide"
+    },
+    {
+      "type": "text",
+      "id": "sizeguide_title",
+      "label": "Subtitle (under product name)",
+      "default": "Size Chart"
+    },
+    {
+      "type": "richtext",
+      "id": "sizeguide_content",
+      "label": "Optional note under the chart",
+      "default": ""
+    }
   ],
   "blocks": [
     {
       "type": "benefit",
       "name": "Benefit icon",
       "settings": [
-        { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "❄️" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Stays Cool" },
-        { "type": "text", "id": "text", "label": "Text", "default": "Breathable fabric wicks heat so you stay dry all day." }
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (emoji)",
+          "default": "❄️"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Stays Cool"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Breathable fabric wicks heat so you stay dry all day."
+        }
       ]
     },
     {
       "type": "feature",
       "name": "Feature story",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "tag", "label": "Tag", "default": "The Fabric" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Cooling comfort, built in" },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Our signature cooling knit is engineered to move sweat away from your skin, keeping you fresh from morning to night.</p>" }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "default": "The Fabric"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Cooling comfort, built in"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Our signature cooling knit is engineered to move sweat away from your skin, keeping you fresh from morning to night.</p>"
+        }
       ]
     },
     {
       "type": "review",
       "name": "Review",
       "settings": [
-        { "type": "textarea", "id": "text", "label": "Review text", "default": "The most comfortable bra I've ever worn. No more back bulge and it actually keeps me cool." },
-        { "type": "text", "id": "name", "label": "Name", "default": "Jessica M." },
-        { "type": "text", "id": "meta", "label": "Meta", "default": "Size XL · Verified Buyer" },
-        { "type": "checkbox", "id": "verified", "label": "Show verified badge", "default": true }
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review text",
+          "default": "The most comfortable bra I've ever worn. No more back bulge and it actually keeps me cool."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Jessica M."
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Meta",
+          "default": "Size XL · Verified Buyer"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Show verified badge",
+          "default": true
+        }
       ]
     },
     {
       "type": "faq",
       "name": "FAQ item",
       "settings": [
-        { "type": "text", "id": "q", "label": "Question", "default": "How do I choose my size?" },
-        { "type": "richtext", "id": "a", "label": "Answer", "default": "<p>Use our size guide above — measure your band and bust, then match to the chart. When in doubt, size up for extra comfort.</p>" }
+        {
+          "type": "text",
+          "id": "q",
+          "label": "Question",
+          "default": "How do I choose my size?"
+        },
+        {
+          "type": "richtext",
+          "id": "a",
+          "label": "Answer",
+          "default": "<p>Use our size guide above — measure your band and bust, then match to the chart. When in doubt, size up for extra comfort.</p>"
+        }
       ]
     },
     {
       "type": "bundle",
       "name": "Bundle offer",
       "settings": [
-        { "type": "text", "id": "title", "label": "Title", "default": "Buy 2" },
-        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Most popular" },
-        { "type": "text", "id": "price", "label": "Price", "default": "$59.95" },
-        { "type": "text", "id": "badge", "label": "Badge", "default": "Save $20" },
-        { "type": "number", "id": "qty", "label": "Quantity added to cart", "default": 2 },
-        { "type": "checkbox", "id": "highlight", "label": "Mark as best value", "default": false }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Buy 2"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Most popular"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$59.95"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge",
+          "default": "Save $20"
+        },
+        {
+          "type": "number",
+          "id": "qty",
+          "label": "Quantity added to cart",
+          "default": 2
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Mark as best value",
+          "default": false
+        }
       ]
     }
   ],
@@ -825,23 +1098,137 @@
     {
       "name": "Elovia Product Page",
       "blocks": [
-        { "type": "benefit", "settings": { "icon": "❄️", "title": "Stays Cool", "text": "Breathable fabric wicks heat so you stay dry all day." } },
-        { "type": "benefit", "settings": { "icon": "🛡️", "title": "Full Coverage", "text": "Smooths back and sides — zero bulge under clothes." } },
-        { "type": "benefit", "settings": { "icon": "☁️", "title": "No-Dig Straps", "text": "Wide cushioned straps distribute weight comfortably." } },
-        { "type": "benefit", "settings": { "icon": "🎯", "title": "Wireless Support", "text": "Lift and shape without a single uncomfortable wire." } },
-        { "type": "feature", "settings": { "tag": "The Fabric", "title": "Cooling comfort, built in", "text": "<p>Our signature cooling knit moves sweat away from your skin, keeping you fresh from morning to night — no more sticky, sweaty afternoons.</p>" } },
-        { "type": "feature", "settings": { "tag": "The Fit", "title": "Full coverage that smooths everything", "text": "<p>A wider back and side panels gently smooth away bulge, so you look sleek under any top or dress.</p>" } },
-        { "type": "review", "settings": { "text": "The most comfortable bra I've ever worn. No more back bulge and it actually keeps me cool.", "name": "Jessica M.", "meta": "Size XL · Verified Buyer" } },
-        { "type": "review", "settings": { "text": "Finally a full-coverage bra that doesn't dig into my shoulders. Ordered two more the same week.", "name": "Danielle R.", "meta": "Size 2XL · Verified Buyer" } },
-        { "type": "review", "settings": { "text": "Wore it on a hot summer day and stayed dry all afternoon. Worth every penny.", "name": "Maria T.", "meta": "Size L · Verified Buyer" } },
-        { "type": "bundle", "settings": { "title": "Buy 1", "subtitle": "Try it out", "price": "$39.95", "badge": "", "qty": 1 } },
-        { "type": "bundle", "settings": { "title": "Buy 2", "subtitle": "Most popular", "price": "$59.95", "badge": "Save $20", "qty": 2, "highlight": true } },
-        { "type": "bundle", "settings": { "title": "Buy 3", "subtitle": "Best value", "price": "$79.95", "badge": "Save $40", "qty": 3 } },
-        { "type": "faq", "settings": { "q": "How do I choose my size?", "a": "<p>Use our size guide above — measure your band and bust, then match to the chart. When in doubt, size up for extra comfort.</p>" } },
-        { "type": "faq", "settings": { "q": "Is it really wireless?", "a": "<p>Yes. Elovia uses structured panels instead of wires for support you can wear all day.</p>" } },
-        { "type": "faq", "settings": { "q": "How do I wash it?", "a": "<p>Machine wash cold on a gentle cycle and lay flat to dry to keep the cooling fabric at its best.</p>" } },
-        { "type": "faq", "settings": { "q": "What is your return policy?", "a": "<p>We offer a 30-day fit guarantee. If it's not perfect, return it for a full refund.</p>" } },
-        { "type": "faq", "settings": { "q": "How fast is shipping?", "a": "<p>Orders ship from the US within 24 hours and typically arrive in 3–7 business days.</p>" } }
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "❄️",
+            "title": "Stays Cool",
+            "text": "Breathable fabric wicks heat so you stay dry all day."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "🛡️",
+            "title": "Full Coverage",
+            "text": "Smooths back and sides — zero bulge under clothes."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "☁️",
+            "title": "No-Dig Straps",
+            "text": "Wide cushioned straps distribute weight comfortably."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "🎯",
+            "title": "Wireless Support",
+            "text": "Lift and shape without a single uncomfortable wire."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "tag": "The Fabric",
+            "title": "Cooling comfort, built in",
+            "text": "<p>Our signature cooling knit moves sweat away from your skin, keeping you fresh from morning to night — no more sticky, sweaty afternoons.</p>"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "tag": "The Fit",
+            "title": "Full coverage that smooths everything",
+            "text": "<p>A wider back and side panels gently smooth away bulge, so you look sleek under any top or dress.</p>"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "text": "The most comfortable bra I've ever worn. No more back bulge and it actually keeps me cool.",
+            "name": "Jessica M.",
+            "meta": "Size XL · Verified Buyer"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "text": "Finally a full-coverage bra that doesn't dig into my shoulders. Ordered two more the same week.",
+            "name": "Danielle R.",
+            "meta": "Size 2XL · Verified Buyer"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "text": "Wore it on a hot summer day and stayed dry all afternoon. Worth every penny.",
+            "name": "Maria T.",
+            "meta": "Size L · Verified Buyer"
+          }
+        },
+        {
+          "type": "bundle",
+          "settings": {
+            "title": "Buy 1",
+            "subtitle": "Try it out",
+            "price": "$39.95",
+            "badge": "",
+            "qty": 1
+          }
+        },
+        {
+          "type": "bundle",
+          "settings": {
+            "title": "Buy 2",
+            "subtitle": "Most popular",
+            "price": "$59.95",
+            "badge": "Save $20",
+            "qty": 2,
+            "highlight": true
+          }
+        },
+        {
+          "type": "bundle",
+          "settings": {
+            "title": "Buy 3",
+            "subtitle": "Best value",
+            "price": "$79.95",
+            "badge": "Save $40",
+            "qty": 3
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "q": "How do I choose my size?",
+            "a": "<p>Use our size guide above — measure your band and bust, then match to the chart. When in doubt, size up for extra comfort.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "q": "Is it really wireless?",
+            "a": "<p>Yes. Elovia uses structured panels instead of wires for support you can wear all day.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "q": "How do I wash it?",
+            "a": "<p>Machine wash cold on a gentle cycle and lay flat to dry to keep the cooling fabric at its best.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "q": "What is your return policy?",
+            "a": "<p>We offer a 30-day fit guarantee. If it's not perfect, return it for a full refund.</p>"
+          }
+        }
       ]
     }
   ]
