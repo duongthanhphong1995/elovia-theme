@@ -69,6 +69,7 @@
               </button>
             {%- endfor -%}
           {%- endif -%}
+          <button type="button" class="elovia-sizechart-link" data-open="sizeguide">📏 Size Chart</button>
         </div>
 
         <div class="elovia-thumbs">
@@ -96,15 +97,12 @@
 
         {%- comment -%} ----- Rating row ----- {%- endcomment -%}
         <div class="elovia-rating">
+          <span class="elovia-avatars" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="elovia-stars" aria-hidden="true">★★★★★</span>
-          <a href="#elovia-reviews" class="elovia-rating-count">
-            {{ section.settings.review_rating }} · {{ section.settings.review_count }} reviews
-          </a>
-          {%- if section.settings.sold_badge != blank -%}
-            <span class="elovia-sold">🔥 {{ section.settings.sold_badge }}</span>
-          {%- endif -%}
+          <span class="elovia-rating-count">{{ section.settings.review_count }}</span>
         </div>
 
+        {%- if section.settings.show_hero_price -%}
         {%- comment -%} ----- Price ----- {%- endcomment -%}
         <div class="elovia-price">
           {%- if current_variant -%}
@@ -120,6 +118,7 @@
             <span class="elovia-price-save">Limited-time offer</span>
           {%- endif -%}
         </div>
+        {%- endif -%}
 
         {%- comment -%} ----- Short benefit bullets ----- {%- endcomment -%}
         {%- if section.settings.hero_bullets != blank -%}
@@ -139,22 +138,36 @@
             {%- for option in p.options_with_values -%}
               <div class="elovia-option" data-option-index="{{ forloop.index0 }}">
                 <div class="elovia-option-label">
-                  <span>{{ option.name }}:</span>
+                  {%- assign on = option.name | downcase -%}
+                  {%- if on contains 'màu' or on contains 'mau' or on contains 'color' -%}{%- assign olabel = 'Color' -%}
+                  {%- elsif on contains 'band' -%}{%- assign olabel = 'Band Size' -%}
+                  {%- elsif on contains 'cup' -%}{%- assign olabel = 'Cup Size' -%}
+                  {%- else -%}{%- assign olabel = option.name -%}{%- endif -%}
+                  <span>{{ olabel }}:</span>
                   <strong data-selected-for="{{ option.name | handle }}">{{ option.selected_value }}</strong>
-                  {%- if option.name contains 'Size' or option.name contains 'size' -%}
-                    <button type="button" class="elovia-sizeguide-link" data-open="sizeguide">Size guide</button>
-                  {%- endif -%}
                 </div>
-                <div class="elovia-swatches">
+                {%- assign oname = option.name | downcase -%}
+                {%- assign is_color = false -%}
+                {%- if oname contains 'color' or oname contains 'màu' or oname contains 'mau' -%}{%- assign is_color = true -%}{%- endif -%}
+                <div class="elovia-swatches {% if is_color %}is-color{% endif %}">
                   {%- for value in option.values -%}
-                    <label class="elovia-swatch {% if option.selected_value == value %}is-selected{% endif %}">
-                      <input
-                        type="radio"
-                        name="option-{{ option.position }}"
-                        value="{{ value | escape }}"
-                        data-option-position="{{ option.position }}"
-                        {% if option.selected_value == value %}checked{% endif %}
-                      >
+                    {%- assign v = value | downcase | strip -%}
+                    {%- case v -%}
+                      {%- when 'skin' -%}{%- assign hex = '#dcc0a4' -%}
+                      {%- when 'beige' -%}{%- assign hex = '#dcc0a4' -%}
+                      {%- when 'black' -%}{%- assign hex = '#4a463f' -%}
+                      {%- when 'green' -%}{%- assign hex = '#8fa08c' -%}
+                      {%- when 'khaki' -%}{%- assign hex = '#a89a86' -%}
+                      {%- when 'purplegray' -%}{%- assign hex = '#9b8f96' -%}
+                      {%- when 'pink' -%}{%- assign hex = '#e0a882' -%}
+                      {%- when 'white' -%}{%- assign hex = '#f2efe9' -%}
+                      {%- when 'nude' -%}{%- assign hex = '#e2c8ad' -%}
+                      {%- else -%}{%- assign hex = '#c9bcaa' -%}
+                    {%- endcase -%}
+                    <label class="elovia-swatch {% if option.selected_value == value %}is-selected{% endif %}"
+                      {% if is_color %}style="--sw:{{ hex }}"{% endif %} title="{{ value | escape }}">
+                      <input type="radio" name="option-{{ option.position }}" value="{{ value | escape }}"
+                        data-option-position="{{ option.position }}" {% if option.selected_value == value %}checked{% endif %}>
                       <span>{{ value }}</span>
                     </label>
                   {%- endfor -%}
@@ -443,7 +456,7 @@
   .elovia-price-save { background: var(--elovia-accent); color:#fff; font-weight:700; font-size:12.5px; padding:3px 10px; border-radius:20px; }
   .elovia-hero-bullets { list-style:none; padding:0; margin:14px 0 4px; display:grid; gap:7px; }
   .elovia-hero-bullets li { position:relative; padding-left:26px; font-size:14.5px; }
-  .elovia-hero-bullets li::before { content:"✓"; position:absolute; left:0; top:0; color:var(--elovia-accent-dark); font-weight:800; }
+  .elovia-hero-bullets li::before { content:"¶1"; color:var(--elovia-accent-dark); font-size:17px; line-height:1; flex:0 0 auto; margin-top:1px; }
 
   /* Options / swatches */
   .elovia-option { margin:18px 0; }
@@ -588,6 +601,17 @@
   .elovia-sc-table tr:nth-child(even) td { background:#fbf8f4; }
   .elovia-sc-example { text-align:center; font-size:14px; color:#333; margin:16px 0 0; } .elovia-sc-example b { color:var(--elovia-accent-dark); }
   .elovia-sc-note { margin-top:16px; padding-top:14px; border-top:1px solid var(--e-line); }
+
+  .elovia-avatars { display:inline-flex; }
+  .elovia-avatars i { width:26px; height:26px; border-radius:50%; background:#d9c9b6; border:2px solid #fdfaf6; margin-right:-9px; display:block; }
+  .elovia-avatars i:nth-child(2){ background:#cbb9a4; } .elovia-avatars i:nth-child(3){ background:#bfab94; }
+  .elovia-rating { display:flex; align-items:center; gap:10px; margin:0 0 14px; }
+  .elovia-rating-count { color:#6b6b6b; font-weight:700; font-size:14px; text-decoration:none; }
+  .elovia-swatches.is-color { gap:12px; }
+  .elovia-swatches.is-color .elovia-swatch { padding:0; border:0; background:none; }
+  .elovia-swatches.is-color .elovia-swatch span { width:52px; height:52px; border-radius:50%; background:var(--sw); display:block; text-indent:-9999px; overflow:hidden; box-shadow:0 0 0 1px rgba(0,0,0,.10); }
+  .elovia-swatches.is-color .elovia-swatch.is-selected span { box-shadow:0 0 0 2px #111, 0 0 0 5px #fdfaf6; }
+  .elovia-sizechart-link { background:none; border:0; padding:0; margin:6px 0 4px; font-size:15px; font-weight:700; color:#111; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 </style>
 
 {%- comment -%} ============ SCRIPT ============ {%- endcomment -%}
@@ -827,7 +851,7 @@
       "type": "text",
       "id": "review_count",
       "label": "Review count",
-      "default": "2,417"
+      "default": "20k+ reviews"
     },
     {
       "type": "text",
@@ -839,7 +863,7 @@
       "type": "textarea",
       "id": "hero_bullets",
       "label": "Hero bullets (separate with | )",
-      "default": "All-day cooling fabric keeps you fresh | Full coverage — no back or side bulge | Wide, cushioned straps that won't dig in | Wireless support that feels like nothing"
+      "default": "Breathable cooling fabric | Smooth no-poke support frame | Mesh lift & full coverage | Lightweight, non-padded feel"
     },
     {
       "type": "header",
@@ -1023,6 +1047,12 @@
       "id": "show_pay",
       "label": "Show payment badges",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hero_price",
+      "label": "Show price above options",
+      "default": false
     }
   ],
   "blocks": [

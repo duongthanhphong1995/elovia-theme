@@ -171,14 +171,14 @@
         "bg_color": "#ffffff",
         "show_announcement": true,
         "announcement_text": "FREE US SHIPPING ON ORDERS $50+  •  30-DAY FIT GUARANTEE",
-        "eyebrow": "Plus-Size Cooling Comfort",
+        "eyebrow": "",
         "demo_title": "Elovia Cooling Full-Coverage Minimizer Bra",
         "demo_price": "$39.95",
         "demo_compare": "$69.95",
         "review_rating": "4.8",
-        "review_count": "2,417",
-        "sold_badge": "Over 40,000 sold",
-        "hero_bullets": "All-day cooling fabric keeps you fresh | Full coverage — no back or side bulge | Wide, cushioned straps that won't dig in | Wireless support that feels like nothing",
+        "review_count": "20k+ reviews",
+        "sold_badge": "",
+        "hero_bullets": "Breathable cooling fabric | Smooth no-poke support frame | Mesh lift & full coverage | Lightweight, non-padded feel",
         "atc_text": "ADD TO CART",
         "show_bundles": true,
         "show_paypal_note": true,
@@ -203,7 +203,8 @@
         "countdown_prefix": "Hurry! Launch deal ends in",
         "countdown_suffix": "☀️",
         "countdown_minutes": 180,
-        "show_pay": true
+        "show_pay": true,
+        "show_hero_price": false
       }
     },
     "obsessed": {
