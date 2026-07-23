@@ -1,133 +1,157 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "elovia-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
+        "m0": {
+          "type": "benefit",
           "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
+            "icon": "❄️",
+            "title": "Stays Cool",
+            "text": "Breathable fabric wicks heat so you stay dry all day."
           }
         },
-        "title": {
-          "type": "title"
-        },
-        "price": {
-          "type": "price"
-        },
-        "variant_picker": {
-          "type": "variant_picker",
+        "m1": {
+          "type": "benefit",
           "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
+            "icon": "🛡️",
+            "title": "Full Coverage",
+            "text": "Smooths back and sides — zero bulge under clothes."
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector"
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
+        "m2": {
+          "type": "benefit",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "icon": "☁️",
+            "title": "No-Dig Straps",
+            "text": "Wide cushioned straps distribute weight comfortably."
           }
         },
-        "description": {
-          "type": "description"
-        },
-        "share": {
-          "type": "share",
+        "m3": {
+          "type": "benefit",
           "settings": {
-            "share_label": "Share"
+            "icon": "🎯",
+            "title": "Wireless Support",
+            "text": "Lift and shape without a single uncomfortable wire."
           }
-        }
-      },
-      "block_order": [
-        "vendor",
-        "title",
-        "price",
-        "variant_picker",
-        "quantity_selector",
-        "buy_buttons",
-        "description",
-        "share"
-      ],
-      "settings": {
-        "enable_sticky_info": true,
-        "color_scheme": "scheme-1",
-        "media_position": "left",
-        "gallery_layout": "thumbnail",
-        "media_size": "medium",
-        "constrain_to_viewport": true,
-        "media_fit": "contain",
-        "image_zoom": "lightbox",
-        "mobile_thumbnails": "show",
-        "hide_variants": true,
-        "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 12
-      }
-    },
-    "offer": {
-      "type": "elovia-offer-stack",
-      "blocks": {
-        "o0": {
-          "type": "tier",
+        },
+        "m4": {
+          "type": "feature",
           "settings": {
-            "emoji": "👙",
+            "tag": "The Fabric",
+            "title": "Cooling comfort, built in",
+            "text": "<p>Our signature cooling knit moves sweat away from your skin, keeping you fresh from morning to night — no more sticky, sweaty afternoons.</p>"
+          }
+        },
+        "m5": {
+          "type": "feature",
+          "settings": {
+            "tag": "The Fit",
+            "title": "Full coverage that smooths everything",
+            "text": "<p>A wider back and side panels gently smooth away bulge, so you look sleek under any top or dress.</p>"
+          }
+        },
+        "m6": {
+          "type": "review",
+          "settings": {
+            "text": "The most comfortable bra I've ever worn. No more back bulge and it actually keeps me cool.",
+            "name": "Jessica M.",
+            "meta": "Size XL · Verified Buyer"
+          }
+        },
+        "m7": {
+          "type": "review",
+          "settings": {
+            "text": "Finally a full-coverage bra that doesn't dig into my shoulders. Ordered two more the same week.",
+            "name": "Danielle R.",
+            "meta": "Size 2XL · Verified Buyer"
+          }
+        },
+        "m8": {
+          "type": "review",
+          "settings": {
+            "text": "Wore it on a hot summer day and stayed dry all afternoon. Worth every penny.",
+            "name": "Maria T.",
+            "meta": "Size L · Verified Buyer"
+          }
+        },
+        "m9": {
+          "type": "bundle",
+          "settings": {
             "title": "Buy 1",
-            "price": "$39.99",
-            "compare": "$49.99",
+            "subtitle": "Try it out",
+            "price": "$39.95",
+            "badge": "",
             "qty": 1
           }
         },
-        "o1": {
-          "type": "tier",
+        "m10": {
+          "type": "bundle",
           "settings": {
-            "emoji": "👙👙",
-            "title": "Buy 1, Get 1 Free!",
-            "save": "Save $59.99",
-            "price": "$39.99",
-            "compare": "$99.98",
-            "flag": "DEAL ENDS TONIGHT!",
+            "title": "Buy 2",
+            "subtitle": "Most popular",
+            "price": "$59.95",
+            "badge": "Save $20",
             "qty": 2,
-            "preselected": true
+            "highlight": true
           }
         },
-        "o2": {
-          "type": "tier",
+        "m11": {
+          "type": "bundle",
           "settings": {
-            "emoji": "👙👙",
-            "title": "Buy 2, Get 2 Free!",
-            "save": "Save $129.97",
-            "price": "$69.99",
-            "compare": "$199.96",
-            "flag": "DEAL ENDS TONIGHT!",
-            "addon1": "📦 + Free Shipping Protection",
-            "qty": 4
+            "title": "Buy 3",
+            "subtitle": "Best value",
+            "price": "$79.95",
+            "badge": "Save $40",
+            "qty": 3
           }
         },
-        "o3": {
-          "type": "tier",
+        "m12": {
+          "type": "faq",
           "settings": {
-            "emoji": "👙👙👙",
-            "title": "Buy 3, Get 3 Free!",
-            "save": "Save $194.95",
-            "price": "$104.99",
-            "compare": "$299.94",
-            "flag": "DEAL ENDS TONIGHT!",
-            "addon1": "📦 + Free Shipping Protection",
-            "addon2": "🎁 + Free Lace Bralette gift",
-            "qty": 6
+            "q": "How do I choose my size?",
+            "a": "<p>Use our size guide above — measure your band and bust, then match to the chart. When in doubt, size up for extra comfort.</p>"
+          }
+        },
+        "m13": {
+          "type": "faq",
+          "settings": {
+            "q": "Is it really wireless?",
+            "a": "<p>Yes. Elovia uses structured panels instead of wires for support you can wear all day.</p>"
+          }
+        },
+        "m14": {
+          "type": "faq",
+          "settings": {
+            "q": "How do I wash it?",
+            "a": "<p>Machine wash cold on a gentle cycle and lay flat to dry to keep the cooling fabric at its best.</p>"
+          }
+        },
+        "m15": {
+          "type": "faq",
+          "settings": {
+            "q": "What is your return policy?",
+            "a": "<p>We offer a 30-day fit guarantee. If it's not perfect, return it for a full refund.</p>"
           }
         }
       },
       "block_order": [
-        "o0",
-        "o1",
-        "o2",
-        "o3"
+        "m0",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m14",
+        "m15"
       ],
       "settings": {}
     },
@@ -459,7 +483,6 @@
   },
   "order": [
     "main",
-    "offer",
     "obsessed",
     "results",
     "difference",
