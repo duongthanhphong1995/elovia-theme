@@ -45,11 +45,17 @@
         "margin_bottom": 0,
         "padding_top": 20,
         "padding_bottom": 20
-      }
+      },
+      "disabled": true
+    },
+    "elovia-header": {
+      "type": "elovia-header",
+      "settings": {}
     }
   },
   "order": [
     "announcement-bar",
+    "elovia-header",
     "header"
   ]
 }
