@@ -52,6 +52,56 @@
           }
         },
         "m6": {
+          "type": "bundle",
+          "settings": {
+            "emoji": "👙",
+            "title": "Buy 1",
+            "price": "$39.99",
+            "compare": "$49.99",
+            "qty": 1
+          }
+        },
+        "m7": {
+          "type": "bundle",
+          "settings": {
+            "emoji": "👙👙",
+            "title": "Buy 1, Get 1 Free!",
+            "badge": "Save $59.99",
+            "price": "$39.99",
+            "compare": "$99.98",
+            "flag": "DEAL ENDS TONIGHT!",
+            "qty": 2,
+            "highlight": true
+          }
+        },
+        "m8": {
+          "type": "bundle",
+          "settings": {
+            "emoji": "👙👙",
+            "title": "Buy 2, Get 2 Free!",
+            "badge": "Save $129.97",
+            "price": "$69.99",
+            "compare": "$199.96",
+            "flag": "DEAL ENDS TONIGHT!",
+            "addon1": "📦 + Free Shipping Protection",
+            "qty": 4
+          }
+        },
+        "m9": {
+          "type": "bundle",
+          "settings": {
+            "emoji": "👙👙👙",
+            "title": "Buy 3, Get 3 Free!",
+            "badge": "Save $194.95",
+            "price": "$104.99",
+            "compare": "$299.94",
+            "flag": "DEAL ENDS TONIGHT!",
+            "addon1": "📦 + Free Shipping Protection",
+            "addon2": "🎁 + Free Lace Bralette gift",
+            "qty": 6
+          }
+        },
+        "m10": {
           "type": "review",
           "settings": {
             "text": "The most comfortable bra I've ever worn. No more back bulge and it actually keeps me cool.",
@@ -59,7 +109,7 @@
             "meta": "Size XL · Verified Buyer"
           }
         },
-        "m7": {
+        "m11": {
           "type": "review",
           "settings": {
             "text": "Finally a full-coverage bra that doesn't dig into my shoulders. Ordered two more the same week.",
@@ -67,7 +117,7 @@
             "meta": "Size 2XL · Verified Buyer"
           }
         },
-        "m8": {
+        "m12": {
           "type": "review",
           "settings": {
             "text": "Wore it on a hot summer day and stayed dry all afternoon. Worth every penny.",
@@ -75,65 +125,25 @@
             "meta": "Size L · Verified Buyer"
           }
         },
-        "m9": {
-          "type": "bundle",
-          "settings": {
-            "title": "Buy 1",
-            "subtitle": "Try it out",
-            "price": "$39.95",
-            "badge": "",
-            "qty": 1
-          }
-        },
-        "m10": {
-          "type": "bundle",
-          "settings": {
-            "title": "Buy 2",
-            "subtitle": "Most popular",
-            "price": "$59.95",
-            "badge": "Save $20",
-            "qty": 2,
-            "highlight": true,
-            "flag": "DEAL ENDS TONIGHT!"
-          }
-        },
-        "m11": {
-          "type": "bundle",
-          "settings": {
-            "title": "Buy 3",
-            "subtitle": "Best value",
-            "price": "$79.95",
-            "badge": "Save $40",
-            "qty": 3,
-            "flag": "DEAL ENDS TONIGHT!"
-          }
-        },
-        "m12": {
+        "m13": {
           "type": "faq",
           "settings": {
             "q": "How do I choose my size?",
             "a": "<p>Use our size guide above — measure your band and bust, then match to the chart. When in doubt, size up for extra comfort.</p>"
           }
         },
-        "m13": {
+        "m14": {
           "type": "faq",
           "settings": {
             "q": "Is it really wireless?",
             "a": "<p>Yes. Elovia uses structured panels instead of wires for support you can wear all day.</p>"
           }
         },
-        "m14": {
+        "m15": {
           "type": "faq",
           "settings": {
             "q": "How do I wash it?",
             "a": "<p>Machine wash cold on a gentle cycle and lay flat to dry to keep the cooling fabric at its best.</p>"
-          }
-        },
-        "m15": {
-          "type": "faq",
-          "settings": {
-            "q": "What is your return policy?",
-            "a": "<p>We offer a 30-day fit guarantee. If it's not perfect, return it for a full refund.</p>"
           }
         }
       },
