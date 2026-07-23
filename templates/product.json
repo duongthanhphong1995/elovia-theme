@@ -93,7 +93,8 @@
             "price": "$59.95",
             "badge": "Save $20",
             "qty": 2,
-            "highlight": true
+            "highlight": true,
+            "flag": "DEAL ENDS TONIGHT!"
           }
         },
         "m11": {
@@ -103,7 +104,8 @@
             "subtitle": "Best value",
             "price": "$79.95",
             "badge": "Save $40",
-            "qty": 3
+            "qty": 3,
+            "flag": "DEAL ENDS TONIGHT!"
           }
         },
         "m12": {
@@ -153,7 +155,46 @@
         "m14",
         "m15"
       ],
-      "settings": {}
+      "settings": {
+        "accent_color": "#c97b5a",
+        "accent_dark": "#a15a3c",
+        "bg_color": "#ffffff",
+        "show_announcement": true,
+        "announcement_text": "FREE US SHIPPING ON ORDERS $50+  •  30-DAY FIT GUARANTEE",
+        "eyebrow": "Plus-Size Cooling Comfort",
+        "demo_title": "Elovia Cooling Full-Coverage Minimizer Bra",
+        "demo_price": "$39.95",
+        "demo_compare": "$69.95",
+        "review_rating": "4.8",
+        "review_count": "2,417",
+        "sold_badge": "Over 40,000 sold",
+        "hero_bullets": "All-day cooling fabric keeps you fresh | Full coverage — no back or side bulge | Wide, cushioned straps that won't dig in | Wireless support that feels like nothing",
+        "atc_text": "ADD TO CART",
+        "show_bundles": true,
+        "show_paypal_note": true,
+        "express_note": "Secure checkout · Shop Pay · PayPal · Visa · Mastercard",
+        "trust_badges": "Free US shipping over $50 | 30-day easy returns | 40,000+ happy customers | Ships in 24 hours",
+        "show_compare": true,
+        "compare_heading": "Why women switch to Elovia",
+        "compare_us": "Elovia Minimizer",
+        "compare_them": "Ordinary bras",
+        "compare_rows": "Cooling, breathable fabric\nTrue full coverage — no bulge\nWide no-dig cushioned straps\nWireless all-day support\nSmooths under any outfit",
+        "compare_rows_them": "Traps heat and sweat\nSpillover at back and sides\nThin straps that dig in\nUncomfortable underwires\nVisible lines and lumps",
+        "reviews_heading": "Loved by 40,000+ women",
+        "faq_heading": "Frequently asked questions",
+        "show_guarantee": true,
+        "guarantee_icon": "🤍",
+        "guarantee_title": "Our 30-Day Perfect-Fit Guarantee",
+        "guarantee_text": "If your Elovia bra isn't the most comfortable one you own, send it back within 30 days for a full refund — no questions asked. We're that confident you'll love it.",
+        "sizeguide_title": "Size Chart",
+        "show_limited": true,
+        "limited_text": "LIMITED STOCK",
+        "show_countdown": true,
+        "countdown_prefix": "Hurry! Launch deal ends in",
+        "countdown_suffix": "☀️",
+        "countdown_minutes": 180,
+        "show_pay": true
+      }
     },
     "obsessed": {
       "type": "elovia-obsessed",

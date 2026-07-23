@@ -176,12 +176,23 @@
             {%- endfor -%}
           </select>
 
+          {%- comment -%} ----- LIMITED STOCK + COUNTDOWN ----- {%- endcomment -%}
+          {%- if section.settings.show_limited -%}
+            <div class="elovia-limited">{{ section.settings.limited_text }}</div>
+          {%- endif -%}
+          {%- if section.settings.show_countdown -%}
+            <div class="elovia-countdown" data-minutes="{{ section.settings.countdown_minutes }}">
+              {{ section.settings.countdown_prefix }} <b data-elovia-timer>--:--:--</b> {{ section.settings.countdown_suffix }}
+            </div>
+          {%- endif -%}
+
           {%- comment -%} ----- BUNDLE / QUANTITY OFFERS ----- {%- endcomment -%}
           {%- if section.settings.show_bundles -%}
             <div class="elovia-bundles">
               {%- for block in section.blocks -%}
                 {%- if block.type == 'bundle' -%}
                   <label class="elovia-bundle {% if block.settings.highlight %}is-best{% endif %}" {{ block.shopify_attributes }}>
+                    {%- if block.settings.flag != blank -%}<span class="elovia-bundle-flag">{{ block.settings.flag }}</span>{%- endif -%}
                     <input type="radio" name="elovia-qty-bundle" value="{{ block.settings.qty }}" {% if forloop.first %}checked{% endif %}>
                     <span class="elovia-bundle-radio"></span>
                     <span class="elovia-bundle-info">
@@ -218,6 +229,11 @@
             <p class="elovia-express-note">{{ section.settings.express_note }}</p>
           {%- endif -%}
         {%- endform -%}
+
+        {%- comment -%} ----- PAYMENT BADGES ----- {%- endcomment -%}
+        {%- if section.settings.show_pay -%}
+          {% render 'elovia-payment-icons' %}
+        {%- endif -%}
 
         {%- comment -%} ----- TRUST BADGES ----- {%- endcomment -%}
         <div class="elovia-trust">
@@ -440,7 +456,13 @@
   .elovia-swatch.is-selected span { border-color: var(--e-ink); background:var(--e-ink); color:#fff; }
 
   /* Bundles */
-  .elovia-bundles { display:grid; gap:10px; margin:18px 0; }
+  .elovia-limited { display:flex; align-items:center; justify-content:center; gap:14px; margin:22px 0 12px; color:#8a7a6a; font-weight:800; font-size:12.5px; letter-spacing:.14em; }
+  .elovia-limited::before,.elovia-limited::after { content:""; height:1px; background:#ded3c5; flex:1; }
+  .elovia-countdown { background:#f7f0e9; border-radius:10px; text-align:center; padding:12px; font-weight:800; font-size:15px; margin-bottom:14px; }
+  .elovia-countdown b { color:var(--elovia-accent); }
+  .elovia-bundle { position:relative; }
+  .elovia-bundle-flag { position:absolute; top:-11px; right:14px; background:#efe4d8; color:#111; font-size:10.5px; font-weight:900; padding:3px 9px; border-radius:5px; letter-spacing:.03em; white-space:nowrap; }
+  .elovia-bundles { display:grid; gap:14px; margin:18px 0; }
   .elovia-bundle { position:relative; display:flex; align-items:center; gap:12px; border:1.5px solid var(--e-line); border-radius:12px; padding:13px 15px; cursor:pointer; transition:.15s; }
   .elovia-bundle:has(input:checked) { border-color:var(--elovia-accent-dark); background:#fbf7f4; box-shadow:0 0 0 1px var(--elovia-accent-dark); }
   .elovia-bundle.is-best::after { content:"BEST VALUE"; position:absolute; top:-9px; right:14px; background:var(--elovia-accent); color:#fff; font-size:10px; font-weight:800; letter-spacing:.08em; padding:2px 8px; border-radius:20px; }
@@ -710,6 +732,15 @@
   if(stickyAtc && atcBtn){ stickyAtc.addEventListener('click', function(){ atcBtn.click(); }); }
 
   updateVariant();
+
+  var cd = root.querySelector('.elovia-countdown'), tEl = root.querySelector('[data-elovia-timer]');
+  if (cd && tEl) {
+    var mins = parseInt(cd.dataset.minutes,10) || 180, left = mins*60;
+    function eTick(){ if(left<0) left=mins*60;
+      var h=String(Math.floor(left/3600)).padStart(2,'0'),m=String(Math.floor(left%3600/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');
+      tEl.textContent=h+':'+m+':'+s; left--; }
+    eTick(); setInterval(eTick,1000);
+  }
 })();
 </script>
 
@@ -946,6 +977,52 @@
       "type": "richtext",
       "id": "sizeguide_content",
       "label": "Optional note under the chart"
+    },
+    {
+      "type": "header",
+      "content": "Limited stock & countdown"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_limited",
+      "label": "Show LIMITED STOCK divider",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "limited_text",
+      "label": "Divider text",
+      "default": "LIMITED STOCK"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "Show countdown",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "countdown_prefix",
+      "label": "Countdown prefix",
+      "default": "Hurry! Launch deal ends in"
+    },
+    {
+      "type": "text",
+      "id": "countdown_suffix",
+      "label": "Countdown suffix",
+      "default": "☀️"
+    },
+    {
+      "type": "number",
+      "id": "countdown_minutes",
+      "label": "Countdown minutes",
+      "default": 180
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pay",
+      "label": "Show payment badges",
+      "default": true
     }
   ],
   "blocks": [
@@ -1089,6 +1166,12 @@
           "id": "highlight",
           "label": "Mark as best value",
           "default": false
+        },
+        {
+          "type": "text",
+          "id": "flag",
+          "label": "Corner flag",
+          "default": "DEAL ENDS TONIGHT!"
         }
       ]
     }
@@ -1187,7 +1270,8 @@
             "price": "$59.95",
             "badge": "Save $20",
             "qty": 2,
-            "highlight": true
+            "highlight": true,
+            "flag": "DEAL ENDS TONIGHT!"
           }
         },
         {
@@ -1197,7 +1281,8 @@
             "subtitle": "Best value",
             "price": "$79.95",
             "badge": "Save $40",
-            "qty": 3
+            "qty": 3,
+            "flag": "DEAL ENDS TONIGHT!"
           }
         },
         {
