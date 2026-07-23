@@ -24,9 +24,7 @@
       </div>
     {%- endif -%}
 
-    <form {% if p != blank %}action="/cart/add" method="post"{% endif %} class="eo-form">
-      {%- if cv -%}<input type="hidden" name="id" value="{{ cv.id }}">{%- endif -%}
-      <input type="hidden" name="quantity" value="1" data-eo-qty>
+    <div class="eo-form" data-eo-form{% if cv %} data-eo-variant="{{ cv.id }}"{% endif %}>
 
       <div class="eo-tiers">
         {%- for block in section.blocks -%}
@@ -49,8 +47,8 @@
         {%- endfor -%}
       </div>
 
-      <button type="{% if p != blank %}submit{% else %}button{% endif %}" class="eo-atc">{{ section.settings.atc_text }}</button>
-    </form>
+      <button type="button" class="eo-atc" data-eo-atc>{{ section.settings.atc_text }}</button>
+    </div>
 
     <div class="eo-subtrust">
       {%- assign st = section.settings.subtrust | split: '|' -%}
@@ -95,12 +93,28 @@
 (function(){
   var root=document.getElementById('elovia-offer-{{ section.id }}');
   if(!root) return;
-  var qty=root.querySelector('[data-eo-qty]');
+  var box=root.querySelector('[data-eo-form]');
+  var chosen=1;
   root.querySelectorAll('.eo-tier').forEach(function(t){
     t.addEventListener('click',function(){
       root.querySelectorAll('.eo-tier').forEach(x=>x.classList.remove('on')); t.classList.add('on');
-      var r=t.querySelector('input[name="eo-tier"]'); if(r){ r.checked=true; if(qty) qty.value=r.value; }
+      var r=t.querySelector('input[name="eo-tier"]'); if(r){ r.checked=true; chosen=parseInt(r.value,10)||1; }
     });
+  });
+  var pre=root.querySelector('.eo-tier.on input[name="eo-tier"]');
+  if(pre) chosen=parseInt(pre.value,10)||1;
+
+  var atc=root.querySelector('[data-eo-atc]');
+  if(atc) atc.addEventListener('click',function(){
+    var vid=box&&box.dataset.eoVariant;
+    if(!vid){ window.location.href='/cart'; return; }
+    var old=atc.textContent; atc.disabled=true; atc.textContent='...';
+    fetch('/cart/add.js',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({items:[{id:parseInt(vid,10),quantity:chosen}]})
+    }).then(function(r){ return r.json(); })
+      .then(function(){ window.location.href='/cart'; })
+      .catch(function(){ atc.disabled=false; atc.textContent=old; });
   });
   var cd=root.querySelector('.eo-countdown'); var el=root.querySelector('[data-eo-timer]');
   if(cd&&el){
